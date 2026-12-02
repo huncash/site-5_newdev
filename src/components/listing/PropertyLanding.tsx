@@ -261,13 +261,18 @@ export function PropertyLanding() {
         </section>
 
         <section className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 md:px-6 md:py-16 lg:py-20" id="elhelyezkedes">
-          <figure className="mb-10 overflow-hidden rounded-lg">
-            <img
-              src={PLOT_OVERVIEW_IMAGE.src}
-              alt={t.place.overviewAlt}
-              className="h-auto w-full"
-              decoding="async"
-            />
+          <figure className="mb-10">
+            <div className="overflow-hidden rounded-lg">
+              <img
+                src={PLOT_OVERVIEW_IMAGE.src}
+                alt={t.place.overviewAlt}
+                className="h-auto w-full"
+                decoding="async"
+              />
+            </div>
+            <figcaption className="mt-3 max-w-3xl text-sm leading-relaxed text-[#6b6154]">
+              {t.place.overviewCaption}
+            </figcaption>
           </figure>
           <h2 className="text-3xl font-medium">{t.place.title}</h2>
           <p className="mt-2 text-sm uppercase tracking-[0.14em] text-[#6b6154]">{t.place.kicker}</p>
@@ -277,6 +282,15 @@ export function PropertyLanding() {
             <p>{t.place.p3}</p>
             <p>{t.place.p4}</p>
           </div>
+
+          <div className="mt-12 max-w-3xl">
+            <h3 className="text-2xl font-medium">{t.place.contextTitle}</h3>
+            <div className="mt-4 space-y-4 text-sm leading-relaxed text-[#5a5146] sm:text-base">
+              <p>{t.place.contextP1}</p>
+              <p>{t.place.contextP2}</p>
+            </div>
+          </div>
+
           <h3 className="mt-10 text-2xl font-medium">{t.lifestyles.title}</h3>
           <div className="mt-4 grid gap-4 md:grid-cols-3">
             {t.lifestyles.cards.map((card) => (
@@ -314,6 +328,22 @@ export function PropertyLanding() {
           <div className="mx-auto max-w-6xl px-4 md:px-6">
             <h2 className="text-3xl font-medium">{t.facts.title}</h2>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#5a5146] sm:text-base">{t.facts.lead}</p>
+
+            <div className="mt-8 overflow-x-auto">
+              <table className="w-full min-w-[28rem] border-collapse text-left text-sm">
+                <caption className="mb-3 text-left text-lg font-medium text-[#241f18]">{t.facts.specTitle}</caption>
+                <tbody>
+                  {t.facts.specRows.map((row) => (
+                    <tr key={row.label} className="border-b border-[#d4c9b5]">
+                      <th scope="row" className="w-[38%] py-3 pr-4 align-top font-semibold text-[#241f18]">
+                        {row.label}
+                      </th>
+                      <td className="py-3 text-[#5a5146]">{row.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
             <ul className="mt-8 grid gap-4 md:grid-cols-2">
               <li className="rounded-lg border border-[#d4c9b5] border-l-4 border-l-[#e8b84a] bg-[#efe8db] p-5">
