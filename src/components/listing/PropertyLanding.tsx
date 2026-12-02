@@ -217,120 +217,143 @@ export function PropertyLanding() {
           ) : null}
         </header>
 
-        <section className="relative min-h-[78vh] overflow-hidden bg-[#0f2e1f] text-white">
-          <img
-            src={HERO_IMAGE.src}
-            alt={t.gallery.alts[1] ?? HERO_IMAGE.alt}
-            className="absolute inset-0 h-full w-full scale-105 object-cover object-[48%_42%]"
-            fetchPriority="high"
-            decoding="async"
-          />
-          <div className="absolute inset-0" style={{ backgroundColor: "rgba(15, 46, 31, 0.58)" }} aria-hidden />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to top, rgba(10, 33, 22, 0.92) 0%, rgba(15, 46, 31, 0.55) 45%, rgba(15, 46, 31, 0.35) 100%)",
-            }}
-            aria-hidden
-          />
-          <div className="relative mx-auto flex min-h-[70vh] max-w-6xl flex-col justify-end px-4 py-12 md:min-h-[75vh] md:px-6 md:py-16 lg:min-h-[78vh]">
-            <div className="max-w-3xl rounded-lg bg-[#0f2e1f]/88 p-5 shadow-[0_8px_40px_rgba(15,46,31,0.45)] md:p-7">
-              <p className="inline-flex rounded-md border border-[#e8b84a]/70 bg-[#1a4530]/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-[#e8b84a] sm:text-sm">
-                {t.hero.badge}
-              </p>
-              <h1 className="mt-4 text-3xl font-medium leading-tight text-[#f7f1e6] md:text-4xl lg:text-5xl">
-                {t.hero.title}
-              </h1>
-              <p className="mt-4 text-base leading-relaxed text-[#f7f1e6]/95 sm:text-lg">{t.hero.lead}</p>
-              <OfferCountdown tone="dark" />
-              <p className="mt-3 text-sm leading-relaxed text-[#f7f1e6]/85">
-                {t.hero.place}{" "}
-                <strong className="font-semibold text-[#e8b84a]">{t.hero.immediateLabel}: {t.hero.immediatePrice}</strong>
-                {offer.deferred ? (
-                  <>
-                    .{" "}
-                    <strong className="font-semibold text-[#e8b84a]">
-                      {t.hero.specialLabel}: {t.hero.specialPrice}
-                    </strong>
-                    .
-                  </>
-                ) : (
-                  "."
-                )}
-              </p>
-              {eurNote ? <p className="mt-2 text-xs leading-relaxed text-[#f7f1e6]/75">{eurNote}</p> : null}
-              <a
-                href="#kapcsolat"
-                onClick={() => trackListingCta("hero_viewing")}
-                className="mt-6 inline-flex rounded-md bg-[#e8b84a] px-5 py-3 text-center text-sm font-semibold text-[#241f18]"
-              >
-                {t.hero.cta}
-              </a>
+        <section className="bg-[#0f2e1f] text-white">
+          <div className="relative min-h-[78vh] overflow-hidden">
+            <img
+              src={HERO_IMAGE.src}
+              alt={HERO_IMAGE.alt}
+              className="absolute inset-0 h-full w-full scale-105 object-cover object-[48%_42%]"
+              fetchPriority="high"
+              decoding="async"
+            />
+            <div className="absolute inset-0" style={{ backgroundColor: "rgba(15, 46, 31, 0.58)" }} aria-hidden />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(to top, rgba(10, 33, 22, 0.92) 0%, rgba(15, 46, 31, 0.55) 45%, rgba(15, 46, 31, 0.35) 100%)",
+              }}
+              aria-hidden
+            />
+            <div className="relative mx-auto flex min-h-[70vh] max-w-6xl flex-col justify-end px-4 py-12 md:min-h-[75vh] md:px-6 md:py-16 lg:min-h-[78vh]">
+              <div className="max-w-3xl">
+                <div className="rounded-lg bg-[#0f2e1f]/88 p-5 shadow-[0_8px_40px_rgba(15,46,31,0.45)] md:p-7">
+                  <p className="text-base font-bold leading-relaxed text-[#f7f1e6] sm:text-lg">{t.brand}</p>
+                  <p className="mt-4 inline-flex rounded-md border border-[#e8b84a]/70 bg-[#1a4530]/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-[#e8b84a] sm:text-sm">
+                    {t.hero.badge}
+                  </p>
+                  <h1 className="mt-4 text-3xl font-medium leading-tight text-[#f7f1e6] md:text-4xl lg:text-5xl">
+                    {t.hero.title}
+                  </h1>
+                  <p className="mt-4 text-base leading-relaxed text-[#f7f1e6]/95 sm:text-lg">{t.hero.lead}</p>
+                  <OfferCountdown tone="dark" />
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-[#f7f1e6]">
+                  {t.hero.place}{" "}
+                  <strong className="font-semibold text-[#e8b84a]">{t.hero.immediateLabel}: {t.hero.immediatePrice}</strong>
+                  {offer.deferred ? (
+                    <>
+                      .{" "}
+                      <strong className="font-semibold text-[#e8b84a]">
+                        {t.hero.specialLabel}: {t.hero.specialPrice}
+                      </strong>
+                      .
+                    </>
+                  ) : (
+                    "."
+                  )}
+                </p>
+                {eurNote ? <p className="mt-2 text-xs leading-relaxed text-[#f7f1e6]/90">{eurNote}</p> : null}
+                <a
+                  href="#kapcsolat"
+                  onClick={() => trackListingCta("hero_viewing")}
+                  className="mt-6 inline-flex rounded-md bg-[#e8b84a] px-5 py-3 text-center text-sm font-semibold text-[#241f18]"
+                >
+                  {t.hero.cta}
+                </a>
+              </div>
             </div>
+          </div>
+
+          <div className="mx-auto max-w-6xl px-4 pb-6 pt-8 md:px-6">
+            <figure>
+              <div className="overflow-hidden rounded-lg">
+                <img
+                  src={PHOTOS[0].src}
+                  alt={t.gallery.alts[0] ?? PHOTOS[0].alt}
+                  className="h-auto w-full"
+                  decoding="async"
+                />
+              </div>
+              <figcaption className="mt-3 text-sm leading-relaxed text-[#f7f1e6]">
+                {t.gallery.alts[0] ?? PHOTOS[0].alt}
+              </figcaption>
+            </figure>
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 md:px-6 md:py-16 lg:py-20" id="elhelyezkedes">
-          <figure className="mb-10">
-            <div className="overflow-hidden rounded-lg">
-              <img
-                src={PLOT_OVERVIEW_IMAGE.src}
-                alt={t.place.overviewAlt}
-                className="h-auto w-full"
-                decoding="async"
-              />
+        <section className="scroll-mt-24 bg-[#efe8db] px-4 py-14 md:px-6 md:py-16 lg:py-20" id="elhelyezkedes">
+          <div className="mx-auto max-w-6xl">
+            <figure className="mb-10">
+              <div className="overflow-hidden rounded-lg">
+                <img
+                  src={PLOT_OVERVIEW_IMAGE.src}
+                  alt={t.place.overviewAlt}
+                  className="h-auto w-full"
+                  decoding="async"
+                />
+              </div>
+              <figcaption className="mt-3 max-w-3xl text-sm leading-relaxed text-[#6b6154]">
+                {t.place.overviewCaption}
+              </figcaption>
+            </figure>
+            <h2 className="text-3xl font-medium">{t.place.title}</h2>
+            <p className="mt-2 text-sm uppercase tracking-[0.14em] text-[#6b6154]">{t.place.kicker}</p>
+            <div className="mt-6 max-w-3xl space-y-4 text-sm leading-relaxed text-[#5a5146] sm:text-base">
+              <p>{t.place.p1}</p>
+              <p>{t.place.p2}</p>
+              <p>{t.place.p3}</p>
+              <p>{t.place.p4}</p>
             </div>
-            <figcaption className="mt-3 max-w-3xl text-sm leading-relaxed text-[#6b6154]">
-              {t.place.overviewCaption}
-            </figcaption>
-          </figure>
-          <h2 className="text-3xl font-medium">{t.place.title}</h2>
-          <p className="mt-2 text-sm uppercase tracking-[0.14em] text-[#6b6154]">{t.place.kicker}</p>
-          <div className="mt-6 max-w-3xl space-y-4 text-sm leading-relaxed text-[#5a5146] sm:text-base">
-            <p>{t.place.p1}</p>
-            <p>{t.place.p2}</p>
-            <p>{t.place.p3}</p>
-            <p>{t.place.p4}</p>
-          </div>
 
-          <div className="mt-12 max-w-3xl">
-            <h3 className="text-2xl font-medium">{t.place.contextTitle}</h3>
-            <div className="mt-4 space-y-4 text-sm leading-relaxed text-[#5a5146] sm:text-base">
-              <p>{t.place.contextP1}</p>
-              <p>{t.place.contextP2}</p>
+            <div className="mt-12 max-w-3xl">
+              <h3 className="text-2xl font-medium">{t.place.contextTitle}</h3>
+              <div className="mt-4 space-y-4 text-sm leading-relaxed text-[#5a5146] sm:text-base">
+                <p>{t.place.contextP1}</p>
+                <p>{t.place.contextP2}</p>
+              </div>
             </div>
-          </div>
 
-          <h3 className="mt-10 text-2xl font-medium">{t.lifestyles.title}</h3>
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
-            {t.lifestyles.cards.map((card) => (
-              <article key={card.title} className="rounded-lg border border-[#d4c9b5] border-t-4 border-t-[#e8b84a] bg-[#efe8db] p-5">
-                <h3 className="text-lg font-medium">{card.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#5a5146]">{card.body}</p>
-              </article>
-            ))}
-          </div>
+            <h3 className="mt-10 text-2xl font-medium">{t.lifestyles.title}</h3>
+            <div className="mt-4 grid gap-4 md:grid-cols-3">
+              {t.lifestyles.cards.map((card) => (
+                <article key={card.title} className="rounded-lg border border-[#d4c9b5] border-t-4 border-t-[#e8b84a] bg-[#efe8db] p-5">
+                  <h3 className="text-lg font-medium">{card.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#5a5146]">{card.body}</p>
+                </article>
+              ))}
+            </div>
 
-          <div className="mt-12">
-            <h3 className="text-2xl font-medium">{t.place.localTitle}</h3>
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#5a5146] sm:text-base">{t.place.localLead}</p>
-            <ListingTopoMap mode="local" caption={t.place.localCaption} credit={t.place.mapCredit} ariaLabel={t.place.localAria} />
-          </div>
+            <div className="mt-12">
+              <h3 className="text-2xl font-medium">{t.place.localTitle}</h3>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#5a5146] sm:text-base">{t.place.localLead}</p>
+              <ListingTopoMap mode="local" caption={t.place.localCaption} credit={t.place.mapCredit} ariaLabel={t.place.localAria} />
+            </div>
 
-          <div className="mt-12">
-            <h3 className="text-2xl font-medium">{t.place.regionalTitle}</h3>
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#5a5146] sm:text-base">{t.place.regionalLead}</p>
-            <ListingTopoMap mode="regional" caption={t.place.regionalCaption} credit={t.place.mapCredit} ariaLabel={t.place.regionalAria} />
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <article className="rounded-lg border border-[#d4c9b5] bg-[#f7f1e6] p-5">
-                <h3 className="text-lg font-medium">{t.place.forestTitle}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#5a5146]">{t.place.forestBody}</p>
-              </article>
-              <article className="rounded-lg border border-[#d4c9b5] bg-[#f7f1e6] p-5">
-                <h3 className="text-lg font-medium">{t.place.climateTitle}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#5a5146]">{t.place.climateBody}</p>
-              </article>
+            <div className="mt-12">
+              <h3 className="text-2xl font-medium">{t.place.regionalTitle}</h3>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#5a5146] sm:text-base">{t.place.regionalLead}</p>
+              <ListingTopoMap mode="regional" caption={t.place.regionalCaption} credit={t.place.mapCredit} ariaLabel={t.place.regionalAria} />
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <article className="rounded-lg border border-[#d4c9b5] bg-[#f7f1e6] p-5">
+                  <h3 className="text-lg font-medium">{t.place.forestTitle}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#5a5146]">{t.place.forestBody}</p>
+                </article>
+                <article className="rounded-lg border border-[#d4c9b5] bg-[#f7f1e6] p-5">
+                  <h3 className="text-lg font-medium">{t.place.climateTitle}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#5a5146]">{t.place.climateBody}</p>
+                </article>
+              </div>
             </div>
           </div>
         </section>

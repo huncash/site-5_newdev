@@ -6,10 +6,10 @@
 export const TOUR_URL = "https://my.matterport.com/show/?m=92EPXPjr6gR&ts=1";
 export const PHOTO_STATE = "2026. szeptember 2.";
 
-/** Barna faház, fehér ablakok, betonlépcső, középső beépítési szint. */
+/** Hero háttér: ősfás telekrész a tölgyesben. */
 export const HERO_IMAGE = {
-  src: "/hirdetes/20260902-02.jpg",
-  alt: "Barna faház fehér ablakokkal, betonlépcsővel és a középső beépítési szinttel a tölgyesben",
+  src: "/hirdetes/20260902-30.jpg",
+  alt: "Ősfás rész a telken, Börzsönyliget",
 } as const;
 
 /** Illusztratív telek-skicc — a galérián kívül, a helyleírás előtt. */
@@ -52,26 +52,19 @@ export const PHOTOS = [
   { src: "/hirdetes/20260902-01.jpg", alt: "A meglévő épület a tölgyesben, 2026. szeptember 2.", tall: true },
   { src: "/hirdetes/20260902-02.jpg", alt: "Lépcső a felépítményhez", tall: false },
   { src: "/hirdetes/20260902-03.jpg", alt: "Y-alakú telken belüli kavicsos parkoló és kapuk", tall: true },
-  { src: "/hirdetes/20260902-04.jpg", alt: "Kőkosaras támfal és drótkerítés", tall: false },
   { src: "/hirdetes/20260902-05.jpg", alt: "Kapu a kerítésben", tall: false },
   { src: "/hirdetes/20260902-06.jpg", alt: "Kavicsos kocsibeálló a telek előtt", tall: true },
   { src: "/hirdetes/20260902-07.jpg", alt: "Ösvény a fák között", tall: false },
   { src: "/hirdetes/20260902-08.jpg", alt: "Kiskapu az erdei ösvényen", tall: false },
   { src: "/hirdetes/20260902-09.jpg", alt: "A kapu az utca felől", tall: false },
   { src: "/hirdetes/20260902-10.jpg", alt: "A kerítés és a kapu a telek felől", tall: false },
-  { src: "/hirdetes/20260902-11.jpg", alt: "A beálló a kapu mellett", tall: false },
   { src: "/hirdetes/20260902-13.jpg", alt: "A cserépkályha és az átjáró a konyha felé", tall: false },
   { src: "/hirdetes/20260902-14.jpg", alt: "A szoba az ajtóból", tall: false },
-  { src: "/hirdetes/20260902-15.jpg", alt: "Átnézet a konyhából", tall: false },
   { src: "/hirdetes/20260902-16.jpg", alt: "A konyha tűzhellyel és mosogatóval", tall: false },
-  { src: "/hirdetes/20260902-17.jpg", alt: "Kilátás az erdőre az ablakból", tall: true },
   { src: "/hirdetes/20260902-18.jpg", alt: "A konyha sarka", tall: false },
   { src: "/hirdetes/20260902-19.jpg", alt: "A ház oldala az erdő felé", tall: false },
   { src: "/hirdetes/20260902-20.jpg", alt: "A bejárat", tall: false },
   { src: "/hirdetes/20260902-21.jpg", alt: "A felépítmény homlokzata", tall: true },
-  { src: "/hirdetes/20260902-22.jpg", alt: "Kavicsos rész a fák között", tall: false },
-  { src: "/hirdetes/20260902-23.jpg", alt: "Az épület a lejtőről", tall: false },
-  { src: "/hirdetes/20260902-24.jpg", alt: "Az épület oldala", tall: false },
   { src: "/hirdetes/20260902-25.jpg", alt: "A telek erdős része", tall: false },
   { src: "/hirdetes/20260902-26.jpg", alt: "Melléképület a lejtőn", tall: false },
   { src: "/hirdetes/20260902-27.jpg", alt: "Kilátás a fák között a völgy felé", tall: true },
