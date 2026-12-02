@@ -116,7 +116,7 @@ const hu = {
   metaDescription:
     "Kismaros-Börzsönyliget, belterületi Lke-4 építési telek, 1046 m². Azonnal lakható, közműves felvonulási épület. Vezetékes ivóvíz.",
   langLabel: "Nyelv",
-  brand: "Kismaros · Börzsönyliget",
+  brand: "A Börzsöny kapujában",
   tagline: "Börzsönyliget naposabb oldala",
   toTop: "Vissza az oldal tetejére",
   openMenu: "Menü megnyitása",
@@ -136,7 +136,7 @@ const hu = {
   hero: {
     badge: "Novemberi sáv lezárult · heti lépés",
     title: "Belterületi lakóövezeti építési telek (1046 m², Lke-4) Kismaros-Börzsönyligeten – azonnal lakható, közműves felvonulási épülettel",
-    lead: "Börzsönyliget naposabb oldala – csendes zsákutca végén, közvetlenül a Duna-Ipoly Nemzeti Park szélén. Stabil Lke-4 építési jog (30% beépíthetőség, max. 313 m²), mentes a helyi változtatási tilalomtól, miközben a környező, hálózati víz nélküli vagy tilalommal érintett telkeknél szigorúbb besorolás / visszaminősítés is napirenden van. Értékazonos, természet- és rendtisztelő utcalakótársat keresek hosszú távra, akár saját otthonépítéshez, akár hosszú távú kiadáshoz.",
+    lead: "A Börzsöny kapujában – Börzsönyliget naposabb oldala, egy csendes zsákutca végén, közvetlenül a Duna-Ipoly Nemzeti Park szélén. Stabil Lke-4 építési jog (30% beépíthetőség, max. 313 m²), mentes a helyi változtatási tilalomtól, miközben a környező, hálózati víz nélküli vagy tilalommal érintett telkeknél szigorúbb besorolás / visszaminősítés is napirenden van. Értékazonos, természet- és rendtisztelő utcalakótársat keresek hosszú távra, akár saját otthonépítéshez, akár hosszú távú kiadáshoz.",
     place: "Kismaros-Börzsönyliget, zsákutca vége, 1046 m² saját telek a Duna–Ipoly Nemzeti Park szélén.",
     immediateLabel: "Azonnali irányár",
     immediatePrice: "27,7 M Ft",
@@ -457,7 +457,7 @@ const en: Copy = localeCopy({
   metaDescription:
     "Kismaros-Börzsönyliget, in-settlement Lke-4 building plot, 1046 m². Immediately livable, fully serviced construction-base cottage. Mains drinking water.",
   langLabel: "Language",
-  brand: "Kismaros · Börzsönyliget",
+  brand: "At the gateway to the Börzsöny",
   tagline: "The sunnier side of Börzsönyliget",
   toTop: "Back to top",
   openMenu: "Open menu",
@@ -477,7 +477,7 @@ const en: Copy = localeCopy({
   hero: {
     badge: "November tier closed · weekly step",
     title: "In-settlement residential building plot (1046 m², Lke-4) in Kismaros-Börzsönyliget – with an immediately livable, fully serviced construction-base cottage",
-    lead: "The sunnier side of Börzsönyliget – at the end of a quiet cul-de-sac, directly on the edge of the Danube-Ipoly National Park. Stable Lke-4 building rights (30% buildability, up to 313 m²), exempt from the local development moratorium, while stricter zoning or reclassification is on the agenda for nearby plots without mains water or under the moratorium. I am looking for a like-minded, nature- and order-respecting street neighbour for the long term — whether for building your own home or for long-term letting.",
+    lead: "At the gateway to the Börzsöny – the sunnier side of Börzsönyliget, at the end of a quiet cul-de-sac, directly on the edge of the Danube-Ipoly National Park. Stable Lke-4 building rights (30% buildability, up to 313 m²), exempt from the local development moratorium, while stricter zoning or reclassification is on the agenda for nearby plots without mains water or under the moratorium. I am looking for a like-minded, nature- and order-respecting street neighbour for the long term — whether for building your own home or for long-term letting.",
     place: "Kismaros-Börzsönyliget, end of a cul-de-sac, a 1046 m² private plot on the edge of the Danube-Ipoly National Park.",
     immediateLabel: "Immediate guide price",
     immediatePrice: "27.7 million HUF",
@@ -807,12 +807,13 @@ const de: Copy = localeCopy({
     { href: "#azaras", label: "Preis" },
     { href: "#kapcsolat", label: "Kontakt" },
   ],
+  brand: "Am Tor zum Börzsöny",
   tagline: "Die sonnigere Seite von Börzsönyliget",
   sellerRole: "Alleineigentümer · direkter Kontakt",
   hero: {
     badge: "November-Stufe geschlossen · Wochenschritt",
     title: "Wohnbaugrundstück im Innenbereich (1046 m², Lke-4) in Kismaros-Börzsönyliget – mit sofort bewohnbarer, voll erschlossener Bauunterkunft",
-    lead: "Die sonnigere Seite von Börzsönyliget – am Ende einer ruhigen Sackgasse, direkt am Rand des Duna-Ipoly-Nationalparks. Stabiles Lke-4-Baurecht (30 % Bebaubarkeit, max. 313 m²), von der örtlichen Veränderungssperre nicht betroffen — während bei benachbarten Grundstücken ohne Netzanschluss oder unter der Sperre strengere Einstufung / Rückstufung auf der Tagesordnung steht. Ich suche einen wertverbundenen, natur- und ordnungsliebenden Straßenmitbewohner auf lange Sicht — für den Eigenheimbau oder für langfristige Vermietung.",
+    lead: "Am Tor zum Börzsöny – die sonnigere Seite von Börzsönyliget, am Ende einer ruhigen Sackgasse, direkt am Rand des Duna-Ipoly-Nationalparks. Stabiles Lke-4-Baurecht (30 % Bebaubarkeit, max. 313 m²), von der örtlichen Veränderungssperre nicht betroffen — während bei benachbarten Grundstücken ohne Netzanschluss oder unter der Sperre strengere Einstufung / Rückstufung auf der Tagesordnung steht. Ich suche einen wertverbundenen, natur- und ordnungsliebenden Straßenmitbewohner auf lange Sicht — für den Eigenheimbau oder für langfristige Vermietung.",
     place: "Kismaros-Börzsönyliget, Ende einer Sackgasse, 1046 m² Eigengrundstück am Rand des Donau-Ipoly-Nationalparks.",
     immediateLabel: "Sofort-Richtpreis",
     immediatePrice: "27,7 Mio. HUF",
