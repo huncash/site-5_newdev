@@ -17,6 +17,11 @@ export const PLOT_OVERVIEW_IMAGE = {
   src: "/hirdetes/telek-attekinto.jpg",
 } as const;
 
+/** Illusztratív telek-skicc — az adatok / övezeti szakasz előtt. */
+export const PLOT_FACTS_IMAGE = {
+  src: "/hirdetes/telek-adatok.jpg",
+} as const;
+
 export const LISTING_LOGO = {
   src: "/hirdetes/logo-tolgyes.png",
   alt: "Kismaros–Börzsönyliget — ősfás tölgyes és kabin sziluett",

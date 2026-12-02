@@ -183,6 +183,10 @@ const hu = {
   },
   facts: {
     title: "Ingatlan adatai & övezeti besorolás",
+    sketchAlt:
+      "Illusztratív skicc a telekről felülnézetben: lent a kapu és a kocsibeálló, jobbra a lépcső, fent a faház és a melléképület",
+    sketchCaption:
+      "Illusztráció / skicc a mostani elrendezésről, nagyságrendileg. Több helyen eltér a méret, a felhasznált anyag és a részletek a valóságtól.",
     lead: "Belterületi Lke-4 építési telek, tiszta jogi státusz, parkolás és közművek — közvetlenül tőlem, 1/1 tulajdonostól.",
     zoneTitle: "Belterület & besorolás",
     zoneBody: "Kismaros belterület, Lke-4 övezet: 1046 m² saját telek, legfeljebb 30% beépíthetőség (313 m²), 4,5 m építménymagasság. Tehermentes. A telek tetején azonnal lakható bázis és felvonulási épület áll az építkezés idejére.",
@@ -219,7 +223,7 @@ const hu = {
   quiet: {
     title: "Erdei életérzés & csendkódex",
     p1: "Ez a hely a befelé fordulásról, a lelassulásról és a valódi elvonulásról szól.",
-    p2: "A hirdetett telek átlós alsó szomszédja én leszek (több mint 50 méter van a házaink között). Hétfőtől péntekig (07:00–19:00) természetes a háztartási és munkavégzési zaj. A hétvége a pihenés ideje: a völgy akusztikája tiszta, a szemközti oldal beépítetlen. Tisztelettel kérem, aki hétvégente hangos zenés tábortüzet keres, válasszon másik helyet.",
+    p2: "A hirdetett telek átlós alsó szomszédja én leszek (több mint 50 méter van a házaink között). Hétfőtől szombatig (07:00–19:00) természetes a háztartási és munkavégzési zaj. A hétvége a pihenés ideje: a völgy akusztikája tiszta, a szemközti oldal beépítetlen. Tisztelettel kérem, aki hétvégente hangos zenés tábortüzet keres, válasszon másik helyet.",
     p3: "Tisztelettel kérem, hogy rövid távú szálláshely létesítésére vállalkozók ne érdeklődjenek. A szerződésben ezt nem tiltom, de nem leszünk jóban, ha a házat mégis így használnád. Az itt lakók nyugalmát úgy védjük, hogy a békés zsákutcából nem csinálunk átjáróházat.",
   },
   maps: {
@@ -520,6 +524,10 @@ const en: Copy = localeCopy({
   },
   facts: {
     title: "Property facts & zoning",
+    sketchAlt:
+      "Illustrative sketch of the plot from above: gate and driveway below, stairs on the right, wooden house and outbuilding at the top",
+    sketchCaption:
+      "Illustrative sketch of the current layout, approximate only. Dimensions, materials and details differ from reality in several places.",
     lead: "In-settlement Lke-4 building plot, clear legal status, parking and utilities — directly from me, the sole owner.",
     zoneTitle: "Town plot & zoning",
     zoneBody: "Kismaros, inside the settlement, Lke-4 zone: 1046 m² private plot, up to 30% buildability (313 m²), 4.5 m building height. Unencumbered. At the top of the plot stands an immediately livable base and site office for the construction period.",
@@ -556,7 +564,7 @@ const en: Copy = localeCopy({
   quiet: {
     title: "Forest feeling & quiet code",
     p1: "This place is about turning inward, slowing down and actually being away.",
-    p2: "I will be the diagonal downhill neighbour (more than 50 metres between the houses). Household and work noise is natural on weekdays from 07:00 to 19:00. The weekend is for rest: the valley carries sound, and the opposite side is unbuilt. If you want a loud weekend campfire with music, please choose somewhere else.",
+    p2: "I will be the diagonal downhill neighbour (more than 50 metres between the houses). Household and work noise is natural Monday to Saturday from 07:00 to 19:00. The weekend is for rest: the valley carries sound, and the opposite side is unbuilt. If you want a loud weekend campfire with music, please choose somewhere else.",
     p3: "I respectfully ask people planning a short-term rental business not to enquire. I do not forbid it in the contract, but we will not get on if the house is used that way. We protect the residents' quiet by not turning this peaceful cul-de-sac into a through-house.",
   },
   maps: {
@@ -850,6 +858,10 @@ const de: Copy = localeCopy({
   },
   facts: {
     title: "Angaben & Bauzone",
+    sketchAlt:
+      "Illustrative Skizze des Grundstücks von oben: unten Tor und Einfahrt, rechts die Treppe, oben Holzhaus und Nebengebäude",
+    sketchCaption:
+      "Illustration / Skizze der heutigen Anordnung, ungefähr. Maße, Materialien und Details weichen an mehreren Stellen von der Wirklichkeit ab.",
     lead: "Wohnbaugrundstück im Innenbereich, Lke-4, klare Rechtslage, Parken und Versorgung — direkt von mir, dem Alleineigentümer.",
     zoneTitle: "Ortsgebiet & Zone",
     zoneBody: "Kismaros, im Innenbereich, Zone Lke-4: 1046 m² Eigengrundstück, bis zu 30 % Bebaubarkeit (313 m²), 4,5 m Gebäudehöhe. Lastenfrei. Oben auf dem Grundstück steht eine sofort bewohnbare Basis und Bauunterkunft für die Bauzeit.",
@@ -886,7 +898,7 @@ const de: Copy = localeCopy({
   quiet: {
     title: "Walderleben & Ruhekodex",
     p1: "Dieser Ort ist zum Innehalten, zum Langsamerwerden und zum wirklichen Wegsein.",
-    p2: "Ich werde der schräg unterhalb wohnende Nachbar sein (mehr als 50 Meter zwischen den Häusern). Werktags von 07:00 bis 19:00 Uhr sind Haushalts- und Arbeitsgeräusche natürlich. Das Wochenende ist Ruhezeit: das Tal trägt den Schall, die gegenüberliegende Seite ist unbebaut. Wer am Wochenende ein lautes Lagerfeuer mit Musik sucht, möge einen anderen Ort wählen.",
+    p2: "Ich werde der schräg unterhalb wohnende Nachbar sein (mehr als 50 Meter zwischen den Häusern). Montag bis Samstag von 07:00 bis 19:00 Uhr sind Haushalts- und Arbeitsgeräusche natürlich. Das Wochenende ist Ruhezeit: das Tal trägt den Schall, die gegenüberliegende Seite ist unbebaut. Wer am Wochenende ein lautes Lagerfeuer mit Musik sucht, möge einen anderen Ort wählen.",
     p3: "Ich bitte höflich darum, dass sich Unternehmer für Kurzzeitvermietung nicht melden. Im Vertrag verbiete ich es nicht, aber wir werden uns nicht verstehen, wenn das Haus doch so genutzt wird. Die Ruhe der Bewohner schützen wir, indem aus dieser friedlichen Sackgasse kein Durchgangshaus wird.",
   },
   maps: {
