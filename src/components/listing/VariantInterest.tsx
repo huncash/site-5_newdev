@@ -32,7 +32,10 @@ export function VariantInterest({ variant }: { variant: ListingVariant }) {
                 className="h-9 w-9 shrink-0 object-contain"
                 decoding="async"
               />
-              <span className="truncate">{t.brand}</span>
+              <span className="min-w-0 truncate leading-tight">
+                <span className="block">{t.brand}</span>
+                <span className="block truncate text-xs font-medium tracking-normal text-[#6b6154]">{t.tagline}</span>
+              </span>
             </Link>
             <div className="flex shrink-0 items-center gap-3">
               <LanguageSwitcher />

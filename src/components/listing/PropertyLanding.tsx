@@ -155,7 +155,10 @@ export function PropertyLanding() {
                 className="h-9 w-9 shrink-0 object-contain"
                 decoding="async"
               />
-              <span className="truncate">{t.brand}</span>
+              <span className="min-w-0 truncate leading-tight">
+                <span className="block">{t.brand}</span>
+                <span className="block truncate text-xs font-medium tracking-normal text-[#6b6154]">{t.tagline}</span>
+              </span>
             </a>
             <nav className="hidden min-w-0 flex-1 flex-wrap items-center justify-end gap-x-3 gap-y-2 text-sm lg:flex" aria-label={t.mainNav}>
               {t.nav.map((item) => (
