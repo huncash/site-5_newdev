@@ -248,20 +248,19 @@ export function PropertyLanding() {
                   <p className="mt-4 text-base leading-relaxed text-[#f7f1e6]/95 sm:text-lg">{t.hero.lead}</p>
                   <OfferCountdown tone="dark" />
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-[#f7f1e6]">
-                  {t.hero.place}{" "}
-                  <strong className="font-semibold text-[#e8b84a]">{t.hero.immediateLabel}: {t.hero.immediatePrice}</strong>
-                  {offer.deferred ? (
-                    <>
-                      .{" "}
-                      <strong className="font-semibold text-[#e8b84a]">
-                        {t.hero.specialLabel}: {t.hero.specialPrice}
-                      </strong>
-                      .
-                    </>
-                  ) : (
-                    "."
-                  )}
+                <p className="mt-4 text-sm leading-relaxed text-[#f7f1e6]">{t.hero.place}</p>
+                {offer.deferred ? (
+                  <p className="mt-2 text-sm leading-relaxed text-[#f7f1e6]">
+                    <strong className="font-semibold text-[#e8b84a]">
+                      {t.hero.specialLabel}: {t.hero.specialPrice}.
+                    </strong>
+                  </p>
+                ) : null}
+                <p className="mt-1 text-sm leading-relaxed text-[#f7f1e6]">
+                  <strong className="font-semibold text-[#e8b84a]">
+                    {t.hero.immediateLabel}: {t.hero.immediatePrice}
+                    {offer.deferred ? ` (${t.hero.premiumDelta}).` : "."}
+                  </strong>
                 </p>
                 {eurNote ? <p className="mt-2 text-xs leading-relaxed text-[#f7f1e6]/90">{eurNote}</p> : null}
                 <a
@@ -438,10 +437,9 @@ export function PropertyLanding() {
                 ))}
               </ul>
               <div className="mt-4 max-w-3xl space-y-4 text-sm leading-relaxed text-[#5a5146] sm:text-base">
-                <p>{t.commute.p1}</p>
-                <p>{t.commute.p2}</p>
-                <p>{t.commute.p3}</p>
-                <p>{t.commute.p4}</p>
+                {[t.commute.p1, t.commute.p2, t.commute.p3, t.commute.p4].filter(Boolean).map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </div>
             </div>
 

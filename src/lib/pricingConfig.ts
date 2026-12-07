@@ -148,6 +148,12 @@ export function formatFull(lang: Lang, huf: number): string {
   return `${grouped(huf, ".")} Ft`;
 }
 
+/** Surcharge inside the “already included” clause. Hungarian uses a space, not a second price. */
+function surchargeMark(lang: Lang, huf: number): string {
+  if (lang === "hu") return `+${grouped(huf, " ")} Ft`;
+  return `+${formatFull(lang, huf)}`;
+}
+
 export function formatShort(lang: Lang, huf: number): string {
   const millions = huf / 1_000_000;
   const digits = Number.isInteger(millions) ? 0 : 1;
@@ -194,10 +200,10 @@ function metaDescription(lang: Lang, offer: ResolvedOffer): string {
   const immediate = formatShort(lang, offer.immediateHuf);
   const house =
     lang === "hu"
-      ? "Kismaros-Börzsönyliget, belterületi Lke-4 építési telek, 1046 m². Azonnal lakható, közműves felvonulási épület. Vezetékes ivóvíz."
+      ? "Kismaros-Börzsönyliget, belterületi Lke-4 építési telek, 1046 m². Azonnal használható, közműves 28 m²-es faház. Vezetékes ivóvíz."
       : lang === "de"
-        ? "Kismaros-Börzsönyliget, Wohnbaugrundstück im Innenbereich, Lke-4, 1046 m². Sofort bewohnbare Bauunterkunft mit Leitungswasser."
-        : "Kismaros-Börzsönyliget, in-settlement Lke-4 building plot, 1046 m². Immediately livable, fully serviced construction-base cottage. Mains drinking water.";
+        ? "Kismaros-Börzsönyliget, Wohnbaugrundstück im Innenbereich, Lke-4, 1046 m². Sofort nutzbares, voll erschlossenes 28-m²-Holzhaus. Leitungswasser."
+        : "Kismaros-Börzsönyliget, in-settlement Lke-4 building plot, 1046 m². Immediately usable, fully serviced 28 m² wooden house. Mains drinking water.";
   if (!offer.deferred) {
     if (lang === "hu") return `${house} Azonnali irányár ${immediate}.`;
     if (lang === "de") return `${house} Sofort-Richtpreis ${immediate}.`;
@@ -221,6 +227,13 @@ export function applyOffer(base: Copy, lang: Lang, offer: ResolvedOffer): Copy {
   next.metaDescription = metaDescription(lang, offer);
 
   next.hero.immediatePrice = immediate;
+  next.hero.immediateLabel =
+    lang === "hu"
+      ? `Azonnali, ${year}-os birtokbaadással`
+      : lang === "de"
+        ? `Sofortige Übergabe ${year}`
+        : `Immediate handover in ${year}`;
+  next.hero.premiumDelta = "";
   next.pricing.standardPrice = immediate;
   next.pricing.standardFull = immediateFull;
   next.variants.b.short = immediate;
@@ -233,10 +246,10 @@ export function applyOffer(base: Copy, lang: Lang, offer: ResolvedOffer): Copy {
         : `Immediate guide price — ${immediateFull}`;
   next.variants.b.note =
     lang === "hu"
-      ? `${year}-os birtokbaadás, a jelenlegi berendezéssel együtt`
+      ? "Használati korlátozás nélkül, a jelenlegi szerény berendezéssel együtt"
       : lang === "de"
-        ? `Übergabe ${year}, einschließlich der vorhandenen Einrichtung`
-        : `Handover in ${year}, including the current furnishings`;
+        ? "Ohne Nutzungsbeschränkung, einschließlich der vorhandenen bescheidenen Einrichtung"
+        : "Without use restrictions, including the current modest furnishings";
   next.variants.b.possession =
     lang === "hu"
       ? `Azonnali, ${year}-os birtokbaadás`
@@ -245,10 +258,16 @@ export function applyOffer(base: Copy, lang: Lang, offer: ResolvedOffer): Copy {
         : `Immediate handover in ${year}`;
   next.variants.b.summary =
     lang === "hu"
-      ? `Az azonnali irányár ${immediateFull}, a jelenlegi szerény berendezéssel együtt. A ház lakható, a birtokbaadás ${year}-ban kérhető.`
+      ? `A birtokbaadás ${year}-ban kérhető.`
       : lang === "de"
-        ? `Der Sofort-Richtpreis beträgt ${immediateFull}, einschließlich der vorhandenen bescheidenen Einrichtung. Das Haus ist bewohnbar, die Übergabe kann ${year} erfolgen.`
-        : `The immediate guide price is ${immediateFull}, including the current modest furnishings. The house is livable, and possession can be taken in ${year}.`;
+        ? `Die Übergabe kann ${year} erfolgen.`
+        : `Possession can be taken in ${year}.`;
+  next.variants.b.cta =
+    lang === "hu"
+      ? `Érdeklődöm a ${immediate} irányárról`
+      : lang === "de"
+        ? `Ich frage den Richtpreis von ${immediate} an`
+        : `I am interested in the ${immediate} guide price`;
   next.variants.b.email =
     lang === "hu"
       ? `Azonnali irányár (${immediateFull}, ${year}-os birtokbaadás)`
@@ -343,10 +362,10 @@ export function applyOffer(base: Copy, lang: Lang, offer: ResolvedOffer): Copy {
     next.faq.items[2].a = weekly;
     next.faq.items[3].a =
       lang === "hu"
-        ? `Igen. A ${immediate} irányárnál a birtokbaadás ${year}-ban kérhető. A telek tetején álló faház azonnal lakható bázis és felvonulási épület az építkezés idejére. A megépülő új ház saját otthonként vagy hosszú távra kiadható lakóházként hasznosítható.`
+        ? `Igen. A ${immediate} irányárnál a birtokbaadás ${year}-ban kérhető. A felső teraszon álló 28 m²-es faház azonnal használható bázis az építkezés idejére. A megépülő új ház saját otthonként vagy hosszú távra kiadható lakóházként hasznosítható.`
         : lang === "de"
-          ? `Ja. Beim Richtpreis von ${immediate} kann die Übergabe ${year} erfolgen. Das Holzhaus oben ist sofort bewohnbare Basis und Bauunterkunft für die Bauzeit. Das neue Haus ist das dauerhafte Eigenheim oder das langfristig vermietbare Wohnhaus.`
-          : `Yes. At the ${immediate} guide price, possession can be taken in ${year}. The wooden house at the top is an immediately livable base and construction cottage for the build period. The new house is the lasting home or a long-term rental dwelling.`;
+          ? `Ja. Beim Richtpreis von ${immediate} kann die Übergabe ${year} erfolgen. Das 28-m²-Holzhaus auf der oberen Terrasse ist sofort nutzbare Basis für die Bauzeit. Das neue Haus ist Eigenheim oder langfristige Vermietung.`
+          : `Yes. At the ${immediate} guide price, possession can be taken in ${year}. The 28 m² wooden house on the upper terrace is an immediately usable base during construction. The new house is a lasting home or a long-term rental.`;
     next.contact.lead =
       lang === "hu"
         ? "Írj vagy hívd — adatkezelés elfogadása után — a védett számot, és egyeztetünk személyes megtekintést. Az aktuális irányár azonnali birtokbaadással jár."
@@ -362,6 +381,7 @@ export function applyOffer(base: Copy, lang: Lang, offer: ResolvedOffer): Copy {
   const deposit = formatFull(lang, deferred.depositHuf);
   const balance = formatFull(lang, deferred.balanceHuf);
   const discount = formatFull(lang, deferred.discountHuf);
+  const surcharge = surchargeMark(lang, deferred.discountHuf);
   const until = untilPhrase(lang);
   const balanceWhen = balancePhrase(lang);
   const tierLabel =
@@ -373,8 +393,19 @@ export function applyOffer(base: Copy, lang: Lang, offer: ResolvedOffer): Copy {
       : lang === "de"
         ? "November-Stufe geschlossen · Wochenschritt"
         : "November tier closed · weekly step";
-  next.hero.specialLabel = tierLabel;
+  next.hero.specialLabel =
+    lang === "hu"
+      ? "Kedvezményes irányár (2026-os szerződéskötés, 2027. januári átadás)"
+      : lang === "de"
+        ? "Vorzugsrichtpreis (Vertrag 2026, Übergabe Januar 2027)"
+        : "Preferential guide price (2026 contract, January 2027 handover)";
   next.hero.specialPrice = deferredShort;
+  next.hero.premiumDelta =
+    lang === "hu"
+      ? `már tartalmazza a ${surcharge} felárat`
+      : lang === "de"
+        ? `enthält bereits den Aufschlag von ${surcharge}`
+        : `already includes the ${surcharge} surcharge`;
   next.countdown.until =
     lang === "hu"
       ? "A következő heti irányár-emelésig"
@@ -408,20 +439,20 @@ export function applyOffer(base: Copy, lang: Lang, offer: ResolvedOffer): Copy {
   next.pricing.schedule =
     lang === "hu"
       ? [
-          `Foglaló ${deposit} (10%) az aláíráskor`,
-          `Maradék ${balance} ${balanceWhen}`,
-          "Földhivatali benyújtás és birtokbaadás a második részlettel együtt",
+          `10% utalás szerződéskötéskor (${deposit}, legkésőbb ${until})`,
+          `90% utalás ${balanceWhen}, a földhivatali benyújtással és a birtokbaadással együtt (${balance})`,
+          "A jelenlegi szerény berendezéssel együtt értendő",
         ]
       : lang === "de"
         ? [
-            `Anzahlung ${deposit} (10 %) bei der Unterschrift`,
-            `Rest ${balance} ${balanceWhen}`,
-            "Grundbuch-Einreichung und Besitzübergabe zusammen mit der zweiten Rate",
+            `10 % Überweisung bei Vertragsschluss (${deposit}, spätestens ${until})`,
+            `90 % Überweisung ${balanceWhen}, zusammen mit Grundbuch-Einreichung und Besitzübergabe (${balance})`,
+            "Einschließlich der vorhandenen bescheidenen Einrichtung",
           ]
         : [
-            `Deposit ${deposit} (10%) on signing`,
-            `Balance ${balance} ${balanceWhen}`,
-            "Land Registry filing and possession handover with the second instalment",
+            `10% transfer on signing (${deposit}, ${until})`,
+            `90% transfer ${balanceWhen}, together with Land Registry filing and possession handover (${balance})`,
+            "Includes the current modest furnishings",
           ];
   next.pricing.cardTitle =
     lang === "hu"
@@ -437,10 +468,10 @@ export function applyOffer(base: Copy, lang: Lang, offer: ResolvedOffer): Copy {
         : `${discount} less than the immediate guide price if the deposit arrives on signing and the balance is paid ${balanceWhen}.`;
   next.pricing.market =
     lang === "hu"
-      ? `A ház tehermentes és lakható. A ${immediate} azonnali, ${year}-os átadás. A ${deferredShort} irányárnál a birtokbaadás ${balanceWhen} esedékes. ${weekly}`
+      ? `A telek tehermentes. A ${immediate} azonnali, ${year}-os átadás. A ${deferredShort} irányárnál a birtokbaadás ${balanceWhen} esedékes. ${weekly}`
       : lang === "de"
-        ? `Das Haus ist lastenfrei und bewohnbar. ${immediate} bedeuten die Übergabe ${year}. Bei ${deferredShort} erfolgt die Besitzübergabe ${balanceWhen}. ${weekly}`
-        : `The house is unencumbered and livable. ${immediate} means ${year} handover. At ${deferredShort}, possession is due ${balanceWhen}. ${weekly}`;
+        ? `Das Grundstück ist lastenfrei. ${immediate} bedeuten die Übergabe ${year}. Bei ${deferredShort} erfolgt die Besitzübergabe ${balanceWhen}. ${weekly}`
+        : `The plot is unencumbered. ${immediate} means ${year} handover. At ${deferredShort}, possession is due ${balanceWhen}. ${weekly}`;
   next.pricing.fixtures =
     lang === "hu"
       ? "Az irányár a jelenlegi berendezéssel együtt értendő."
@@ -465,22 +496,34 @@ export function applyOffer(base: Copy, lang: Lang, offer: ResolvedOffer): Copy {
   next.variants.a.short = deferredShort;
   next.variants.a.note =
     lang === "hu"
-      ? `${immediate} − ${discount}, szerződés ${until}`
+      ? `${until} történő szerződéskötés és ${balanceWhen} birtokbaadás esetén`
       : lang === "de"
-        ? `${immediate} − ${discount}, Vertrag ${until}`
-        : `${immediate} − ${discount}, contract ${until}`;
+        ? `Bei Vertrag ${until} und Besitzübergabe ${balanceWhen}`
+        : `If the contract is signed ${until} and possession is ${balanceWhen}`;
   next.variants.a.possession =
     lang === "hu"
       ? `Birtokbaadás ${balanceWhen}`
       : lang === "de"
         ? `Besitzübergabe ${balanceWhen}`
         : `Possession ${balanceWhen}`;
+  next.variants.a.deposit =
+    lang === "hu"
+      ? `10% utalás szerződéskötéskor: ${deposit}, legkésőbb ${until}`
+      : lang === "de"
+        ? `10 % Überweisung bei Vertragsschluss: ${deposit}, spätestens ${until}`
+        : `10% transfer on signing: ${deposit}, ${until}`;
+  next.variants.b.note =
+    lang === "hu"
+      ? `Már tartalmazza a ${surcharge} felárat. Használati korlátozás nélkül, a jelenlegi szerény berendezéssel együtt.`
+      : lang === "de"
+        ? `Enthält bereits den Aufschlag von ${surcharge}. Ohne Nutzungsbeschränkung, einschließlich der vorhandenen bescheidenen Einrichtung.`
+        : `Already includes the ${surcharge} surcharge. Without use restrictions, including the current modest furnishings.`;
   next.variants.a.summary =
     lang === "hu"
-      ? `Ha ${until} szerződést kötünk, és aláíráskor megfizeted a ${deposit} foglalót, a kedvezményes irányár ${deferredShort}. A maradék ${balance} ${balanceWhen} esedékes.`
+      ? `10% utalás szerződéskötéskor (${deposit}, legkésőbb ${until}). 90% utalás ${balanceWhen}, a földhivatali benyújtással és a birtokbaadással együtt (${balance}). A jelenlegi szerény berendezéssel együtt értendő.`
       : lang === "de"
-        ? `Wenn wir ${until} unterschreiben und du die Anzahlung von ${deposit} bei der Unterschrift zahlst, beträgt der Vorzugsrichtpreis ${deferredShort}. Der Rest von ${balance} ist ${balanceWhen} fällig.`
-        : `If we sign ${until} and you pay the ${deposit} deposit on signing, the preferential guide price is ${deferredShort}. The remaining ${balance} is due ${balanceWhen}.`;
+        ? `10 % Überweisung bei Vertragsschluss (${deposit}, spätestens ${until}). 90 % Überweisung ${balanceWhen}, zusammen mit Grundbuch-Einreichung und Besitzübergabe (${balance}). Einschließlich der vorhandenen bescheidenen Einrichtung.`
+        : `10% transfer on signing (${deposit}, ${until}). 90% transfer ${balanceWhen}, together with Land Registry filing and possession handover (${balance}). Includes the current modest furnishings.`;
   next.variants.a.cta =
     lang === "hu"
       ? `Érdeklődöm a ${deferredShort} irányárról`
@@ -496,22 +539,22 @@ export function applyOffer(base: Copy, lang: Lang, offer: ResolvedOffer): Copy {
 
   next.process.steps[1].body =
     lang === "hu"
-      ? `Választás: ${tierLabel} (${deferredFull}) vagy azonnali irányár (${immediateFull}).`
+      ? `Választás a két ütemezés között: kedvezményes irányár (${deferredShort}) vagy azonnali, ${year}-os átadás (${immediate}).`
       : lang === "de"
-        ? `Wahl: ${tierLabel} (${deferredFull}) oder Sofort-Richtpreis (${immediateFull}).`
-        : `Choose: ${tierLabel} (${deferredFull}) or immediate guide price (${immediateFull}).`;
+        ? `Wahl zwischen den beiden Zeitplänen: Vorzugsrichtpreis (${deferredShort}) oder sofortige Übergabe ${year} (${immediate}).`
+        : `Choose between the two schedules: preferential guide price (${deferredShort}) or immediate ${year} handover (${immediate}).`;
   next.process.steps[2].body =
     lang === "hu"
-      ? `Ügyvéd előtt. A ${deferredShort} irányárnál az aláírás és a ${deposit} foglaló legkésőbb ${until} esedékes.`
+      ? `Ügyvéd előtt. A ${deferredShort}-os kedvezményes irányár érvényesítéséhez a szerződéskötés és a 10% utalás legkésőbb ${until} esedékes.`
       : lang === "de"
-        ? `Vor dem Anwalt. Beim Vorzugsrichtpreis von ${deferredShort} sind Unterschrift und Anzahlung ${deposit} spätestens ${until} fällig.`
-        : `Before an attorney. For the ${deferredShort} preferential guide price, signing and the ${deposit} deposit are due by ${until}.`;
+        ? `Vor dem Anwalt. Für den Vorzugsrichtpreis von ${deferredShort} sind Vertrag und die 10-%-Überweisung spätestens ${until} fällig.`
+        : `Before an attorney. For the ${deferredShort} preferential guide price, the contract and the 10% transfer are due ${until}.`;
   next.process.steps[3].body =
     lang === "hu"
-      ? `A ${deferredShort} irányárnál a második részlet (${balance}) ${balanceWhen} fizetendő, a földhivatali benyújtással és a birtokbaadással együtt. Azonnali irányárnál a birtokbaadás ${year}-ban történik.`
+      ? `A ${deferredShort} irányárnál a fennmaradó 90% ${balanceWhen} esedékes, a földhivatali benyújtással és a birtokbaadással együtt. Azonnali irányárnál a birtokbaadás ${year}-ban történik.`
       : lang === "de"
-        ? `Beim Vorzugsrichtpreis von ${deferredShort} ist die zweite Rate (${balance}) ${balanceWhen} fällig, zusammen mit Grundbuch-Einreichung und Besitzübergabe. Beim Sofort-Richtpreis erfolgt die Übergabe ${year}.`
-        : `At the ${deferredShort} preferential guide price, the second instalment (${balance}) is due ${balanceWhen}, together with Land Registry filing and possession handover. At the immediate guide price, handover is in ${year}.`;
+        ? `Beim Vorzugsrichtpreis von ${deferredShort} sind die restlichen 90 % ${balanceWhen} fällig, zusammen mit Grundbuch-Einreichung und Besitzübergabe. Beim Sofort-Richtpreis erfolgt die Übergabe ${year}.`
+        : `At the ${deferredShort} preferential guide price, the remaining 90% is due ${balanceWhen}, together with Land Registry filing and possession handover. At the immediate guide price, handover is in ${year}.`;
 
   next.faq.items[0].a =
     lang === "hu"
@@ -533,10 +576,10 @@ export function applyOffer(base: Copy, lang: Lang, offer: ResolvedOffer): Copy {
         : `${weekly} With a contract signed ${until}, the preferential guide price is currently ${deferredFull}. The deposit ${deposit} (10%) is paid on signing. The second instalment ${balance} is due ${balanceWhen}, together with Land Registry filing and possession handover. Immediate 2026 handover: ${immediateFull}. The guide price includes the current furnishings.`;
   next.faq.items[3].a =
     lang === "hu"
-      ? `A ${immediate} irányárnál a birtokbaadás ${year}-ban kérhető. A ${deferredShort} irányárnál a birtokbaadás ${balanceWhen} esedékes. A telek tetején álló faház azonnal lakható bázis és felvonulási épület az építkezés idejére. A megépülő új ház saját otthonként vagy hosszú távra kiadható lakóházként hasznosítható.`
+      ? `A ${immediate} irányárnál a birtokbaadás ${year}-ban kérhető. A ${deferredShort} irányárnál a birtokbaadás ${balanceWhen} esedékes. A felső teraszon álló 28 m²-es faház azonnal használható bázis az építkezés idejére. A megépülő új ház saját otthonként vagy hosszú távra kiadható lakóházként hasznosítható.`
       : lang === "de"
-        ? `Beim Richtpreis von ${immediate} kann die Übergabe ${year} erfolgen. Bei ${deferredShort} liegt sie ${balanceWhen}. Das Holzhaus oben ist sofort bewohnbare Basis und Bauunterkunft für die Bauzeit. Das neue Haus ist das dauerhafte Eigenheim oder das langfristig vermietbare Wohnhaus.`
-        : `At the ${immediate} guide price, possession can be taken in ${year}. At ${deferredShort}, possession is due ${balanceWhen}. The wooden house at the top is an immediately livable base and construction cottage for the build period. The new house is the lasting home or a long-term rental dwelling.`;
+        ? `Beim Richtpreis von ${immediate} kann die Übergabe ${year} erfolgen. Bei ${deferredShort} liegt sie ${balanceWhen}. Das 28-m²-Holzhaus auf der oberen Terrasse ist sofort nutzbare Basis für die Bauzeit. Das neue Haus ist Eigenheim oder langfristige Vermietung.`
+        : `At the ${immediate} guide price, possession can be taken in ${year}. At ${deferredShort}, possession is due ${balanceWhen}. The 28 m² wooden house on the upper terrace is an immediately usable base during construction. The new house is a lasting home or a long-term rental.`;
   next.contact.lead =
     lang === "hu"
       ? "Írj vagy hívd — adatkezelés elfogadása után — a védett számot, és egyeztetünk személyes megtekintést. Ha a kedvezményes vagy az azonnali irányár érdekel, jelezd az üzenetben."
