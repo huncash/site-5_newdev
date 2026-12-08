@@ -22,7 +22,13 @@ function remaining(now: number, deadlineMs: number): Remaining {
   };
 }
 
-export function OfferCountdown({ tone = "dark" }: { tone?: "dark" | "light" }) {
+export function OfferCountdown({
+  tone = "dark",
+  captionClassName,
+}: {
+  tone?: "dark" | "light";
+  captionClassName?: string;
+}) {
   const { t, offer } = useI18n();
   const [now, setNow] = useState<number | null>(null);
   const deadlineMs = offer.countdownDeadline ? new Date(offer.countdownDeadline).getTime() : null;
@@ -42,7 +48,7 @@ export function OfferCountdown({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const dark = tone === "dark";
   const frame = dark ? "border-[#e8b84a]/40 bg-[#142e22]" : "border-[#d4c9b5] bg-[#fffdf8]";
   const number = dark ? "text-[#e8b84a]" : "text-[#0f2e1f]";
-  const caption = dark ? "text-[#f7f1e6]/75" : "text-[#6b6154]";
+  const caption = captionClassName ?? (dark ? "text-[#f7f1e6]/75" : "text-[#6b6154]");
 
   if (!deadlineMs) return null;
 

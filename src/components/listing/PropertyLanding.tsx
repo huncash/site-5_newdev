@@ -239,49 +239,44 @@ export function PropertyLanding() {
             </div>
             {/* 4:3 kép: a 34,5% a szélességből a ház alapja (a magasság kb. 46%-a). */}
             <div className="relative z-10 col-start-1 row-start-1 self-start pt-[34.5%]">
-              <div className="mx-auto max-w-6xl px-4 pb-5 pt-3 md:px-6 md:pb-6">
+              <div className="mx-auto max-w-6xl px-4 pb-6 pt-3 md:px-6 md:pb-8">
                 <div className="max-w-3xl">
                   <h1 className="text-base font-medium leading-snug text-[#f7f1e6] md:text-lg lg:text-2xl">
                     {t.hero.title}
                   </h1>
                   <p className="mt-2 text-xs leading-relaxed text-[#f7f1e6]/95 sm:text-sm">{t.hero.lead}</p>
                   <p className="mt-2 text-xs leading-relaxed text-[#f7f1e6] sm:text-sm">{t.hero.place}</p>
+                  <div className="mt-4">
+                    <PricePathChart />
+                    <OfferCountdown tone="light" captionClassName="text-[#f7f1e6]" />
+                    {offer.deferred ? (
+                      <p className="mt-3 text-xs leading-relaxed text-[#f7f1e6] sm:text-sm">
+                        <strong className="font-semibold text-[#e8b84a]">
+                          {t.hero.specialLabel}: {t.hero.specialPrice}.
+                        </strong>
+                      </p>
+                    ) : null}
+                    <p className="mt-1 text-xs leading-relaxed text-[#f7f1e6] sm:text-sm">
+                      <strong className="font-semibold text-[#e8b84a]">
+                        {t.hero.immediateLabel}: {t.hero.immediatePrice}
+                        {offer.deferred ? ` (${t.hero.premiumDelta}).` : "."}
+                      </strong>
+                    </p>
+                    {eurNote ? <p className="mt-2 text-xs leading-relaxed text-[#f7f1e6]/85">{eurNote}</p> : null}
+                    <a
+                      href="#kapcsolat"
+                      onClick={() => trackListingCta("hero_viewing")}
+                      className="mt-3 inline-flex rounded-md bg-[#e8b84a] px-4 py-2.5 text-center text-sm font-semibold text-[#241f18]"
+                    >
+                      {t.hero.cta}
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="bg-[#efe8db] text-[#241f18]">
-            <div className="mx-auto max-w-6xl px-4 py-4 md:px-6 md:py-5">
-              <div className="max-w-3xl">
-                <PricePathChart />
-                <OfferCountdown tone="light" />
-                {offer.deferred ? (
-                  <p className="mt-3 text-xs leading-relaxed sm:text-sm">
-                    <strong className="font-semibold text-[#0f2e1f]">
-                      {t.hero.specialLabel}: {t.hero.specialPrice}.
-                    </strong>
-                  </p>
-                ) : null}
-                <p className="mt-1 text-xs leading-relaxed sm:text-sm">
-                  <strong className="font-semibold text-[#0f2e1f]">
-                    {t.hero.immediateLabel}: {t.hero.immediatePrice}
-                    {offer.deferred ? ` (${t.hero.premiumDelta}).` : "."}
-                  </strong>
-                </p>
-                {eurNote ? <p className="mt-2 text-xs leading-relaxed text-[#5a5146]">{eurNote}</p> : null}
-                <a
-                  href="#kapcsolat"
-                  onClick={() => trackListingCta("hero_viewing")}
-                  className="mt-3 inline-flex rounded-md bg-[#e8b84a] px-4 py-2.5 text-center text-sm font-semibold text-[#241f18]"
-                >
-                  {t.hero.cta}
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="mx-auto max-w-6xl px-4 pb-6 pt-8 md:px-6">
+          <div className="mx-auto max-w-6xl px-4 pb-6 md:px-6">
             <figure>
               <div className="overflow-hidden rounded-lg">
                 <img
