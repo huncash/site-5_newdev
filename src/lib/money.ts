@@ -16,6 +16,12 @@ function grouped(value: string, separator: string): number {
   return Number(value.split(separator).join(""));
 }
 
+/** Rebuild the exact forint amount from a 0–2 decimal million figure. */
+function millionsToHuf(raw: string, decimal: string): number {
+  const [whole, frac = ""] = raw.split(decimal);
+  return Number(whole) * 1_000_000 + Number((frac + "000000").slice(0, 6));
+}
+
 /** Appends an indicative euro amount after each HUF figure. Hungarian copy is left unchanged. */
 export function annotateMoney(text: string, lang: "en" | "de", hufPerEur: number): string {
   const beside = (huf: number) => ` (${formatEur(huf, lang, hufPerEur)})`;
@@ -26,9 +32,8 @@ export function annotateMoney(text: string, lang: "en" | "de", hufPerEur: number
       .replace(/(\d{1,3}(?:\.\d{3})+)[–-](\d{1,3}(?:\.\d{3})+) HUF/g, (match, left: string, right: string) => {
         return `${match} (${formatEur(grouped(left, "."), lang, hufPerEur)}–${formatEur(grouped(right, "."), lang, hufPerEur)})`;
       })
-      .replace(/(\d+,\d+) Mio\. HUF/g, (match, raw: string) => {
-        const huf = Math.round(Number(raw.replace(",", ".")) * 1_000_000);
-        return `${match}${beside(huf)}`;
+      .replace(/(?<![\d.,–-])(\d+(?:,\d+)?) Mio\. HUF/g, (match, raw: string) => {
+        return `${match}${beside(millionsToHuf(raw, ","))}`;
       })
       .replace(/(?<![–-])(\d{1,3}(?:\.\d{3})+) HUF(?!\s*\()/g, (match, raw: string) => `${match}${beside(grouped(raw, "."))}`);
   }
@@ -38,9 +43,8 @@ export function annotateMoney(text: string, lang: "en" | "de", hufPerEur: number
     .replace(new RegExp(`HUF (${amount})[–-](${amount})`, "g"), (match, left: string, right: string) => {
       return `${match} (${formatEur(grouped(left, ","), lang, hufPerEur)}–${formatEur(grouped(right, ","), lang, hufPerEur)})`;
     })
-    .replace(/(\d+(?:\.\d+)?) million HUF/g, (match, raw: string) => {
-      const huf = Math.round(Number(raw) * 1_000_000);
-      return `${match}${beside(huf)}`;
+    .replace(/(?<![\d.,–-])(\d+(?:\.\d+)?) million HUF/g, (match, raw: string) => {
+      return `${match}${beside(millionsToHuf(raw, "."))}`;
     })
     .replace(new RegExp(`HUF (${amount})(?![–-])`, "g"), (match, raw: string) => `${match}${beside(grouped(raw, ","))}`);
 }

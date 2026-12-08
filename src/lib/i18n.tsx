@@ -63,7 +63,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const id = window.setInterval(() => setClock(new Date()), 30_000);
+    const id = window.setInterval(() => setClock(new Date()), 1_000);
     return () => window.clearInterval(id);
   }, []);
 
@@ -104,7 +104,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const t = useMemo(() => {
     const base = applyOffer(copy[lang], lang, offer);
     if (lang === "hu" || !eur) return base;
-    return annotateCopy(base, lang, eur.hufPerEur);
+    const annotated = annotateCopy(base, lang, eur.hufPerEur);
+    annotated.hero.badge = base.hero.badge;
+    return annotated;
   }, [lang, eur, offer]);
 
   const eurNote = lang === "hu" || !eur ? null : eurRateNote(lang, eur);

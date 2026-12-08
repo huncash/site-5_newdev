@@ -21,6 +21,7 @@ import { useEffect, useId, useState, type MouseEvent, type ReactNode } from "rea
 
 import { EnquiryForm } from "@/components/listing/EnquiryForm";
 import { OfferCountdown } from "@/components/listing/OfferCountdown";
+import { PricePathChart } from "@/components/listing/PricePathChart";
 import {
   ListingMobileContact,
   ListingPhoneProvider,
@@ -218,55 +219,61 @@ export function PropertyLanding() {
         </header>
 
         <section className="bg-[#0f2e1f] text-white">
-          <div className="relative min-h-[78vh] overflow-hidden">
-            <img
-              src={HERO_IMAGE.src}
-              alt={HERO_IMAGE.alt}
-              className="absolute inset-0 h-full w-full scale-105 object-cover object-[48%_42%]"
-              fetchPriority="high"
-              decoding="async"
-            />
-            <div className="absolute inset-0" style={{ backgroundColor: "rgba(15, 46, 31, 0.58)" }} aria-hidden />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(to top, rgba(10, 33, 22, 0.92) 0%, rgba(15, 46, 31, 0.55) 45%, rgba(15, 46, 31, 0.35) 100%)",
-              }}
-              aria-hidden
-            />
-            <div className="relative mx-auto flex min-h-[70vh] max-w-6xl flex-col justify-end px-4 py-12 md:min-h-[75vh] md:px-6 md:py-16 lg:min-h-[78vh]">
-              <div className="max-w-3xl">
-                <div className="rounded-lg bg-[#0f2e1f]/88 p-5 shadow-[0_8px_40px_rgba(15,46,31,0.45)] md:p-7">
-                  <p className="text-base font-bold leading-relaxed text-[#f7f1e6] sm:text-lg">{t.brand}</p>
-                  <p className="mt-4 inline-flex rounded-md border border-[#e8b84a]/70 bg-[#1a4530]/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-[#e8b84a] sm:text-sm">
-                    {t.hero.badge}
-                  </p>
-                  <h1 className="mt-4 text-3xl font-medium leading-tight text-[#f7f1e6] md:text-4xl lg:text-5xl">
+          <div className="grid bg-[#0a2116]">
+            <div className="relative col-start-1 row-start-1 w-full self-start">
+              <img
+                src={HERO_IMAGE.src}
+                alt={HERO_IMAGE.alt}
+                className="block h-auto w-full object-cover object-top"
+                fetchPriority="high"
+                decoding="async"
+              />
+              <div
+                className="pointer-events-none absolute inset-x-0 bottom-0 top-[46%]"
+                style={{
+                  background:
+                    "linear-gradient(to bottom, rgba(10, 33, 22, 0.72) 0%, rgba(10, 33, 22, 0.9) 14%, #0a2116 40%)",
+                }}
+                aria-hidden
+              />
+            </div>
+            {/* 4:3 kép: a 34,5% a szélességből a ház alapja (a magasság kb. 46%-a). */}
+            <div className="relative z-10 col-start-1 row-start-1 self-start pt-[34.5%]">
+              <div className="mx-auto max-w-6xl px-4 pb-5 pt-3 md:px-6 md:pb-6">
+                <div className="max-w-3xl">
+                  <h1 className="text-base font-medium leading-snug text-[#f7f1e6] md:text-lg lg:text-2xl">
                     {t.hero.title}
                   </h1>
-                  <p className="mt-4 text-base leading-relaxed text-[#f7f1e6]/95 sm:text-lg">{t.hero.lead}</p>
-                  <OfferCountdown tone="dark" />
+                  <p className="mt-2 text-xs leading-relaxed text-[#f7f1e6]/95 sm:text-sm">{t.hero.lead}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#f7f1e6] sm:text-sm">{t.hero.place}</p>
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-[#f7f1e6]">{t.hero.place}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-[#efe8db] text-[#241f18]">
+            <div className="mx-auto max-w-6xl px-4 py-4 md:px-6 md:py-5">
+              <div className="max-w-3xl">
+                <PricePathChart />
+                <OfferCountdown tone="light" />
                 {offer.deferred ? (
-                  <p className="mt-2 text-sm leading-relaxed text-[#f7f1e6]">
-                    <strong className="font-semibold text-[#e8b84a]">
+                  <p className="mt-3 text-xs leading-relaxed sm:text-sm">
+                    <strong className="font-semibold text-[#0f2e1f]">
                       {t.hero.specialLabel}: {t.hero.specialPrice}.
                     </strong>
                   </p>
                 ) : null}
-                <p className="mt-1 text-sm leading-relaxed text-[#f7f1e6]">
-                  <strong className="font-semibold text-[#e8b84a]">
+                <p className="mt-1 text-xs leading-relaxed sm:text-sm">
+                  <strong className="font-semibold text-[#0f2e1f]">
                     {t.hero.immediateLabel}: {t.hero.immediatePrice}
                     {offer.deferred ? ` (${t.hero.premiumDelta}).` : "."}
                   </strong>
                 </p>
-                {eurNote ? <p className="mt-2 text-xs leading-relaxed text-[#f7f1e6]/90">{eurNote}</p> : null}
+                {eurNote ? <p className="mt-2 text-xs leading-relaxed text-[#5a5146]">{eurNote}</p> : null}
                 <a
                   href="#kapcsolat"
                   onClick={() => trackListingCta("hero_viewing")}
-                  className="mt-6 inline-flex rounded-md bg-[#e8b84a] px-5 py-3 text-center text-sm font-semibold text-[#241f18]"
+                  className="mt-3 inline-flex rounded-md bg-[#e8b84a] px-4 py-2.5 text-center text-sm font-semibold text-[#241f18]"
                 >
                   {t.hero.cta}
                 </a>
@@ -306,7 +313,7 @@ export function PropertyLanding() {
                 {t.place.overviewCaption}
               </figcaption>
             </figure>
-            <h2 className="text-3xl font-medium">{t.place.title}</h2>
+            <h2 className="text-base font-medium md:text-lg">{t.place.title}</h2>
             <p className="mt-2 text-sm uppercase tracking-[0.14em] text-[#6b6154]">{t.place.kicker}</p>
             <div className="mt-6 max-w-3xl space-y-4 text-sm leading-relaxed text-[#5a5146] sm:text-base">
               <p>{t.place.p1}</p>
@@ -316,14 +323,14 @@ export function PropertyLanding() {
             </div>
 
             <div className="mt-12 max-w-3xl">
-              <h3 className="text-2xl font-medium">{t.place.contextTitle}</h3>
+              <h3 className="text-lg font-medium md:text-xl">{t.place.contextTitle}</h3>
               <div className="mt-4 space-y-4 text-sm leading-relaxed text-[#5a5146] sm:text-base">
                 <p>{t.place.contextP1}</p>
                 <p>{t.place.contextP2}</p>
               </div>
             </div>
 
-            <h3 className="mt-10 text-2xl font-medium">{t.lifestyles.title}</h3>
+            <h3 className="mt-10 text-lg font-medium md:text-xl">{t.lifestyles.title}</h3>
             <div className="mt-4 grid gap-4 md:grid-cols-3">
               {t.lifestyles.cards.map((card) => (
                 <article key={card.title} className="rounded-lg border border-[#d4c9b5] border-t-4 border-t-[#e8b84a] bg-[#efe8db] p-5">
@@ -334,13 +341,13 @@ export function PropertyLanding() {
             </div>
 
             <div className="mt-12">
-              <h3 className="text-2xl font-medium">{t.place.localTitle}</h3>
+              <h3 className="text-lg font-medium md:text-xl">{t.place.localTitle}</h3>
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#5a5146] sm:text-base">{t.place.localLead}</p>
               <ListingTopoMap mode="local" caption={t.place.localCaption} credit={t.place.mapCredit} ariaLabel={t.place.localAria} />
             </div>
 
             <div className="mt-12">
-              <h3 className="text-2xl font-medium">{t.place.regionalTitle}</h3>
+              <h3 className="text-lg font-medium md:text-xl">{t.place.regionalTitle}</h3>
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#5a5146] sm:text-base">{t.place.regionalLead}</p>
               <ListingTopoMap mode="regional" caption={t.place.regionalCaption} credit={t.place.mapCredit} ariaLabel={t.place.regionalAria} />
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -372,7 +379,7 @@ export function PropertyLanding() {
                 {t.facts.sketchCaption}
               </figcaption>
             </figure>
-            <h2 className="text-3xl font-medium">{t.facts.title}</h2>
+            <h2 className="text-base font-medium md:text-lg">{t.facts.title}</h2>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#5a5146] sm:text-base">{t.facts.lead}</p>
 
             <div className="mt-8 overflow-x-auto">
@@ -456,7 +463,7 @@ export function PropertyLanding() {
             </article>
 
             <div id="tilalom-terkepek" className="scroll-mt-28 mt-12">
-              <h3 className="text-2xl font-medium">{t.maps.title}</h3>
+              <h3 className="text-lg font-medium md:text-xl">{t.maps.title}</h3>
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#5a5146] sm:text-base">{t.maps.lead}</p>
               <ul className="mt-6 flex flex-wrap gap-3 text-sm" aria-label={t.maps.legend}>
                 <li className="inline-flex items-center gap-2 rounded-md border border-[#d4c9b5] bg-[#efe8db] px-3 py-2">
@@ -518,7 +525,7 @@ export function PropertyLanding() {
         </section>
 
         <section className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 md:px-6 md:py-16" id="kozmuvek-epulet">
-          <h2 className="text-3xl font-medium">{t.condition.title}</h2>
+          <h2 className="text-base font-medium md:text-lg">{t.condition.title}</h2>
           <div className="mt-4 max-w-3xl space-y-4 text-sm leading-relaxed text-[#5a5146] sm:text-base">
             <p>{t.condition.p1}</p>
             <p>{t.condition.p2}</p>
@@ -573,7 +580,7 @@ export function PropertyLanding() {
 
         <section className="scroll-mt-24 border-t border-[#d4c9b5] bg-[#f7f1e6] py-14 md:py-16" id="seta">
           <div className="mx-auto max-w-6xl px-4 md:px-6">
-            <h2 className="text-3xl font-medium">{t.tour.title}</h2>
+            <h2 className="text-base font-medium md:text-lg">{t.tour.title}</h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5a5146] sm:text-base">{t.tour.lead}</p>
             <div className="mt-6 overflow-hidden rounded-lg border border-[#d4c9b5] bg-[#0f2e1f]">
               <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
@@ -592,7 +599,7 @@ export function PropertyLanding() {
 
         <section className="scroll-mt-24 bg-[#0f2e1f] py-14 text-white md:py-16" id="galeria">
           <div className="mx-auto max-w-6xl px-4 md:px-6">
-            <h2 className="text-3xl font-medium text-[#f7f1e6]">{t.gallery.title}</h2>
+            <h2 className="text-base font-medium md:text-lg text-[#f7f1e6]">{t.gallery.title}</h2>
             <p className="mt-3 max-w-2xl text-sm text-[#f7f1e6]/90">{t.gallery.lead}</p>
             <ul className="mt-8 columns-2 gap-3 md:columns-3 lg:columns-4">
               {PHOTOS.map((photo, index) => (
@@ -618,7 +625,7 @@ export function PropertyLanding() {
 
         <section className="scroll-mt-24 border-t border-[#d4c9b5] bg-[#f7f1e6] py-14 md:py-16" id="azaras">
           <div className="mx-auto max-w-6xl px-4 md:px-6">
-            <h2 className="text-3xl font-medium">{t.pricing.heading}</h2>
+            <h2 className="text-base font-medium md:text-lg">{t.pricing.heading}</h2>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#5a5146] sm:text-base">{t.pricing.intro}</p>
             {eurNote ? <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[#6b6154]">{eurNote}</p> : null}
             <OfferCountdown tone="light" />
@@ -626,13 +633,13 @@ export function PropertyLanding() {
             <dl className={`mt-8 grid max-w-3xl gap-4 ${offer.deferred ? "sm:grid-cols-2" : ""}`}>
               <div className="rounded-lg border border-[#d4c9b5] bg-[#efe8db] p-5">
                 <dt className="text-sm text-[#5a5146]">{t.pricing.standardLabel}</dt>
-                <dd className="mt-1 text-3xl font-medium text-[#d4a017]">{t.pricing.standardPrice}</dd>
+                <dd className="mt-1 text-xl font-medium md:text-2xl text-[#d4a017]">{t.pricing.standardPrice}</dd>
                 <dd className="mt-2 text-sm leading-relaxed text-[#5a5146]">{t.pricing.standardNote}</dd>
               </div>
               {offer.deferred ? (
                 <div className="rounded-lg border border-[#d4c9b5] bg-[#efe8db] p-5">
                   <dt className="text-sm text-[#5a5146]">{t.pricing.specialLabel}</dt>
-                  <dd className="mt-1 text-3xl font-medium text-[#d4a017]">{t.pricing.specialPrice}</dd>
+                  <dd className="mt-1 text-xl font-medium md:text-2xl text-[#d4a017]">{t.pricing.specialPrice}</dd>
                   <dd className="mt-2 text-sm leading-relaxed text-[#5a5146]">{t.pricing.specialNote}</dd>
                 </div>
               ) : null}
@@ -661,7 +668,7 @@ export function PropertyLanding() {
               {offer.deferred ? (
                 <article className="flex flex-col rounded-lg border border-[#d4c9b5] border-l-4 border-l-[#e8b84a] bg-[#efe8db] p-5 md:p-6">
                   <p className="text-xs uppercase tracking-[0.14em] text-[#6b6154]">{t.variants.a.label}</p>
-                  <p className="mt-2 text-3xl font-medium text-[#d4a017]">{t.variants.a.short}</p>
+                  <p className="mt-2 text-xl font-medium md:text-2xl text-[#d4a017]">{t.variants.a.short}</p>
                   <p className="mt-1 text-xs text-[#6b6154]">{t.variants.a.note}</p>
                   <p className="mt-3 text-sm leading-relaxed text-[#5a5146]">{t.variants.a.summary}</p>
                   <Link
@@ -675,7 +682,7 @@ export function PropertyLanding() {
               ) : null}
               <article className="flex flex-col rounded-lg border border-[#d4c9b5] border-l-4 border-l-[#d4a017] bg-[#efe8db] p-5 md:p-6">
                 <p className="text-xs uppercase tracking-[0.14em] text-[#6b6154]">{t.variants.b.label}</p>
-                <p className="mt-2 text-3xl font-medium text-[#d4a017]">{t.variants.b.short}</p>
+                <p className="mt-2 text-xl font-medium md:text-2xl text-[#d4a017]">{t.variants.b.short}</p>
                 <p className="mt-1 text-xs text-[#6b6154]">{t.variants.b.note}</p>
                 <p className="mt-3 text-sm leading-relaxed text-[#5a5146]">{t.variants.b.summary}</p>
                 <Link
@@ -693,7 +700,7 @@ export function PropertyLanding() {
         </section>
 
         <section className="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16" id="folyamat">
-          <h2 className="text-3xl font-medium">{t.process.title}</h2>
+          <h2 className="text-base font-medium md:text-lg">{t.process.title}</h2>
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {t.process.steps.map((step, index) => (
               <li key={step.title} className="rounded-lg border border-[#d4c9b5] bg-[#f7f1e6] p-5">
@@ -709,7 +716,7 @@ export function PropertyLanding() {
 
         <section className="scroll-mt-24 border-t border-[#d4c9b5] bg-[#f7f1e6] py-14 md:py-16" id="kinek">
           <div className="mx-auto max-w-6xl px-4 md:px-6">
-            <h2 className="text-3xl font-medium">{t.audience.title}</h2>
+            <h2 className="text-base font-medium md:text-lg">{t.audience.title}</h2>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               <article className="rounded-lg border border-[#d4c9b5] border-t-4 border-t-[#e8b84a] bg-[#efe8db] p-6">
                 <h3 className="text-xl font-medium">{t.audience.yesTitle}</h3>
@@ -724,7 +731,7 @@ export function PropertyLanding() {
         </section>
 
         <section className="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-16" id="gyik">
-          <h2 className="text-3xl font-medium">{t.faq.title}</h2>
+          <h2 className="text-base font-medium md:text-lg">{t.faq.title}</h2>
           <div className="mt-8 space-y-3">
             {t.faq.items.map((item) => (
               <FaqItem key={item.q} question={item.q} answer={item.a} />
@@ -735,7 +742,7 @@ export function PropertyLanding() {
         <section className="scroll-mt-24 bg-[#0f2e1f] py-14 text-white md:py-16" id="kapcsolat">
           <div className="mx-auto grid max-w-6xl gap-8 px-4 md:gap-10 md:px-6 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
-              <h2 className="text-3xl font-medium text-[#f7f1e6]">{t.contact.title}</h2>
+              <h2 className="text-base font-medium md:text-lg text-[#f7f1e6]">{t.contact.title}</h2>
               <p className="mt-3 text-lg font-medium text-[#e8b84a]">{t.contact.kicker}</p>
               <p className="mt-3 text-sm leading-relaxed text-[#f7f1e6]/90 sm:text-base">{t.contact.lead}</p>
               <ListingSellerCard tone="dark" />

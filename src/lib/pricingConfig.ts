@@ -5,9 +5,9 @@ import type { Copy, Lang } from "@/lib/copy";
  * Civil dates are Europe/Budapest.
  *
  * November introductory tier: closed.
- * Current winter floor (week of 2026-12-01): deferred 27.1 M / immediate 27.7 M.
- * From that week onward the guide price steps up every Monday by WEEKLY_STEP_HUF
- * toward the seasonal band (~29.5 M deferred / ~30.2 M immediate).
+ * Current winter floor (week of Tuesday 2026-12-01): deferred 27.1 M / immediate 27.7 M.
+ * From that week the guide price steps up every Tuesday at 00:01 (Europe/Budapest)
+ * by exactly WEEKLY_STEP_HUF toward the seasonal band (~29.5 M deferred / ~30.2 M immediate).
  * From 1 Jan 2027: immediate only at the seasonal immediate band.
  *
  * ?previewDate=YYYY-MM-DD overrides the clock for testing.
@@ -18,11 +18,11 @@ export const PLOT_SQM = 1046;
 export const BUILDABLE_SQM = 313;
 
 const WINTER_LAST = "2026-12-31";
-/** Monday after November closed — week 0 floor prices apply. */
+/** Tuesday after November closed — week 0 floor prices apply until the next Tuesday 00:01. */
 const ESCALATION_START = "2026-12-01";
 const BASE_DEFERRED_HUF = 27_100_000;
 const BASE_IMMEDIATE_HUF = 27_700_000;
-/** Typical weekly step inside the ~400–500k band. */
+/** Exact weekly step, applied Tuesdays at 00:01 Europe/Budapest. */
 const WEEKLY_STEP_HUF = 450_000;
 const CAP_DEFERRED_HUF = 29_500_000;
 const CAP_IMMEDIATE_HUF = 30_200_000;
@@ -47,13 +47,27 @@ export type ResolvedOffer = {
   };
 };
 
-export function budapestCivilDate(input: Date): string {
-  return new Intl.DateTimeFormat("en-CA", {
+function budapestParts(input: Date): { civil: string; minutesOfDay: number } {
+  const bag: Record<string, string> = {};
+  for (const part of new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/Budapest",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).format(input);
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(input)) {
+    bag[part.type] = part.value;
+  }
+  return {
+    civil: `${bag.year}-${bag.month}-${bag.day}`,
+    minutesOfDay: Number(bag.hour) * 60 + Number(bag.minute),
+  };
+}
+
+export function budapestCivilDate(input: Date): string {
+  return budapestParts(input).civil;
 }
 
 /** Noon UTC on a real civil day, so the Budapest date cannot slip. */
@@ -76,11 +90,20 @@ function addCivilDays(civil: string, days: number): string {
   return budapestCivilDate(new Date(ms));
 }
 
-/** Whole weeks since Monday 2026-12-01 (week 0 = Dec 1–7). */
+/** Whole weeks since Tuesday 2026-12-01. The 00:01 hold is applied in weekIndexAt. */
 export function winterWeekIndex(asOf: string): number {
   if (asOf < ESCALATION_START) return 0;
   const days = Math.floor((civilToUtcNoonMs(asOf) - civilToUtcNoonMs(ESCALATION_START)) / 86_400_000);
   return Math.max(0, Math.floor(days / 7));
+}
+
+/** New week starts Tuesday 00:01, so 00:00 still belongs to the previous week. */
+function weekIndexAt(civil: string, minutesOfDay: number): number {
+  const index = winterWeekIndex(civil);
+  if (civil <= ESCALATION_START) return index;
+  const days = Math.floor((civilToUtcNoonMs(civil) - civilToUtcNoonMs(ESCALATION_START)) / 86_400_000);
+  if (days > 0 && days % 7 === 0 && minutesOfDay < 1) return index - 1;
+  return index;
 }
 
 function cappedPrices(weekIndex: number): { deferred: number; immediate: number } {
@@ -90,22 +113,52 @@ function cappedPrices(weekIndex: number): { deferred: number; immediate: number 
   };
 }
 
-/** Next Monday 00:00 Europe/Budapest while still in winter escalation; else season flip. */
+export type WinterGuideStep = {
+  weekIndex: number;
+  /** Civil Tuesday this step is in force. Week 0 is the 2026-12-01 floor. */
+  on: string;
+  deferredHuf: number;
+  immediateHuf: number;
+};
+
+/** December Tuesdays from the winter floor through the last step still inside 2026. */
+export function winterGuideSteps(): WinterGuideStep[] {
+  const steps: WinterGuideStep[] = [];
+  for (let weekIndex = 0; weekIndex < 8; weekIndex += 1) {
+    const on = addCivilDays(ESCALATION_START, weekIndex * 7);
+    if (on > WINTER_LAST) break;
+    const prices = cappedPrices(weekIndex);
+    steps.push({
+      weekIndex,
+      on,
+      deferredHuf: prices.deferred,
+      immediateHuf: prices.immediate,
+    });
+  }
+  return steps;
+}
+
+/** Season-opening band the winter steps climb toward: deferred cap / immediate cap. */
+export function seasonGuideBand(): { deferredHuf: number; immediateHuf: number } {
+  return { deferredHuf: CAP_DEFERRED_HUF, immediateHuf: SEASON_IMMEDIATE_HUF };
+}
+
+/** Next Tuesday 00:01 Europe/Budapest while still in winter escalation; else the season flip. */
 function nextEscalationDeadline(asOf: string, weekIndex: number): string | null {
   if (asOf > WINTER_LAST) return null;
-  const nextMonday = addCivilDays(ESCALATION_START, (weekIndex + 1) * 7);
-  if (nextMonday <= WINTER_LAST) {
-    return `${nextMonday}T00:00:00+01:00`;
+  const nextTuesday = addCivilDays(ESCALATION_START, (weekIndex + 1) * 7);
+  if (nextTuesday <= WINTER_LAST) {
+    return `${nextTuesday}T00:01:00+01:00`;
   }
   return "2027-01-01T00:00:00+01:00";
 }
 
 export function resolvePricing(input: Date = new Date()): ResolvedOffer {
-  const asOf = budapestCivilDate(input);
+  const { civil: asOf, minutesOfDay } = budapestParts(input);
   if (asOf <= WINTER_LAST) {
-    const weekIndex = winterWeekIndex(asOf);
+    const weekIndex = weekIndexAt(asOf, minutesOfDay);
     const { deferred, immediate } = cappedPrices(weekIndex);
-    const depositHuf = Math.round(deferred * 0.1);
+    const depositHuf = Math.round(deferred / 10);
     const balanceHuf = deferred - depositHuf;
     return {
       phase: "winter",
@@ -154,14 +207,40 @@ function surchargeMark(lang: Lang, huf: number): string {
   return `+${formatFull(lang, huf)}`;
 }
 
+/** Millions to 2 decimal places, trailing zeros removed: 27,1 · 27,55 · 28. */
 export function formatShort(lang: Lang, huf: number): string {
-  const millions = huf / 1_000_000;
-  const digits = Number.isInteger(millions) ? 0 : 1;
-  const raw = millions.toFixed(digits);
+  const whole = Math.round(huf);
+  let millions = Math.floor(whole / 1_000_000);
+  let hundredths = Math.round((whole % 1_000_000) / 10_000);
+  if (hundredths === 100) {
+    millions += 1;
+    hundredths = 0;
+  }
+  const fraction =
+    hundredths === 0 ? "" : hundredths % 10 === 0 ? String(hundredths / 10) : String(hundredths).padStart(2, "0");
+  const raw = fraction ? `${millions}.${fraction}` : String(millions);
   if (lang === "en") return `${raw} million HUF`;
   const local = raw.replace(".", ",");
   if (lang === "de") return `${local} Mio. HUF`;
   return `${local} M Ft`;
+}
+
+const BADGE_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
+
+/** Week 0 keeps the introductory label; later weeks name the Tuesday the previous price ended. */
+function previousStepBadge(lang: Lang, weekIndex: number): string {
+  if (weekIndex <= 0) {
+    if (lang === "hu") return "Bevezető sáv · heti lépés";
+    if (lang === "de") return "Einführungsstufe · wöchentlicher Schritt";
+    return "Introductory tier · weekly step";
+  }
+  const steppedOn = addCivilDays(ESCALATION_START, weekIndex * 7);
+  const [year, month, day] = steppedOn.split("-");
+  const previous = formatShort(lang, cappedPrices(weekIndex - 1).deferred);
+  if (lang === "hu") return `Előző váltás: ${year}. ${month}. ${day}. (${previous}) · heti lépés`;
+  if (lang === "de") return `Letzter Schritt: ${day}.${month}.${year} (${previous}) · wöchentlicher Schritt`;
+  const compact = formatShort("en", cappedPrices(weekIndex - 1).deferred).replace(" million HUF", "M");
+  return `Last step: ${BADGE_MONTHS[Number(month) - 1]} ${Number(day)}, ${year} (HUF ${compact}) · weekly step`;
 }
 
 function untilPhrase(lang: Lang): string {
@@ -177,13 +256,14 @@ function balancePhrase(lang: Lang): string {
 }
 
 function weeklyEscalationNote(lang: Lang): string {
+  const step = formatFull(lang, WEEKLY_STEP_HUF);
   if (lang === "hu") {
-    return "A novemberi bevezető sáv lezárult — a jelenlegi irányár a legalacsonyabb belépő a következő szezonig. Ettől a héttől az irányár minden héten emelkedik (jellemzően 400–500 ezer Ft/hét) a ~29,5–30,2 M Ft szezonális sáv felé; a mentett hirdetés követői átlátható értesítést kapnak a menetrendről.";
+    return `A novemberi bevezető sáv lezárult — a jelenlegi irányár a legalacsonyabb belépő a következő szezonig. Az irányár keddenként 0:01-kor hetente pontosan ${step}-tal emelkedik, a ~29,5–30,2 M Ft szezonális sáv felé; a mentett hirdetés követői átlátható értesítést kapnak a menetrendről.`;
   }
   if (lang === "de") {
-    return "Die November-Einführungsstufe ist geschlossen — der aktuelle Richtpreis ist der niedrigste Einstieg bis zur nächsten Saison. Ab dieser Woche steigt der Richtpreis jede Woche (typisch 400–500 Tsd. HUF/Woche) Richtung ~29,5–30,2 Mio. HUF Saisonband; Wer die Anzeige speichert, erhält transparente Benachrichtigungen zum Zeitplan.";
+    return `Die November-Einführungsstufe ist geschlossen — der aktuelle Richtpreis ist der niedrigste Einstieg bis zur nächsten Saison. Der Richtpreis steigt jeden Dienstag um 0:01 Uhr um genau ${step}, Richtung ~29,5–30,2 Mio. HUF Saisonband; wer die Anzeige speichert, erhält transparente Benachrichtigungen zum Zeitplan.`;
   }
-  return "The November introductory tier has closed — the current guide price is the lowest entry point until the next season. From this week onward the guide price rises every week (typically HUF 400–500 thousand/week) toward the ~29.5–30.2 million HUF seasonal band; saved-listing followers receive transparent schedule notifications.";
+  return `The November introductory tier has closed — the current guide price is the lowest entry point until the next season. The guide price rises by exactly ${step} every week, on Tuesdays at 00:01, toward the ~29.5–30.2 million HUF seasonal band; saved-listing followers receive transparent schedule notifications.`;
 }
 
 function winterNote(lang: Lang): string {
@@ -387,12 +467,7 @@ export function applyOffer(base: Copy, lang: Lang, offer: ResolvedOffer): Copy {
   const tierLabel =
     lang === "hu" ? "Kedvezményes irányár" : lang === "de" ? "Vorzugsrichtpreis" : "Preferential guide price";
 
-  next.hero.badge =
-    lang === "hu"
-      ? "Novemberi sáv lezárult · heti lépés"
-      : lang === "de"
-        ? "November-Stufe geschlossen · Wochenschritt"
-        : "November tier closed · weekly step";
+  next.hero.badge = previousStepBadge(lang, offer.weekIndex);
   next.hero.specialLabel =
     lang === "hu"
       ? "Kedvezményes irányár (2026-os szerződéskötés, 2027. januári átadás)"

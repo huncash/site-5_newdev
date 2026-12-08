@@ -113,7 +113,7 @@ const hu = {
   ],
   sellerRole: "1/1 tulajdonos · közvetlen kapcsolat",
   hero: {
-    badge: "Novemberi sáv lezárult · heti lépés",
+    badge: "Bevezető sáv · heti lépés",
     title: "Belterületi lakóövezeti építési telek (1046 m², Lke-4) Kismaros-Börzsönyligeten – azonnal használható, közműves faházzal",
     lead: "Börzsönyliget naposabb oldalán, egy csendes zsákutca végén, Natura 2000 területen belül kínálom eladásra 1046 m²-es, 1/1 arányú, tehermentes telkemet, őstölgyfás környezetben. Stabil Lke-4 lakóövezeti besorolás (30%-os beépíthetőség), a 8/2025. rendelet szerinti változtatási tilalom nem érinti, Kismaros ezen részét övezeti visszaminősítés nem fenyegeti. Értékazonos, természet- és rendtisztelő utcalakótársat keresek hosszú távra, akár saját otthonépítéshez, akár hosszú távú kiadáshoz.",
     place: "Kismaros-Börzsönyliget, zsákutca vége, 1046 m² saját telek.",
@@ -251,7 +251,7 @@ const hu = {
   },
   pricing: {
     heading: "Irányár és fizetési ütemezés",
-    intro: "Közvetlenül tőlem, 1/1 tulajdonostól — jutalék és közvetítői díj nincs. Az irányár a jelenlegi szerény berendezéssel együtt értendő. A novemberi bevezető sáv lezárult — a jelenlegi irányár a legalacsonyabb belépő a következő szezonig, és ettől a héttől hetente emelkedik (jellemzően 400–500 ezer Ft/hét) a ~29,5–30,2 M Ft szezonális sáv felé. Kedvezményes irányár (2027. januári átadás, 2026-os szerződés): 27,1 M Ft — foglaló 2.710.000 Ft (10%) aláíráskor; maradék 24.390.000 Ft 2027. január 4–8. között. Azonnali, 2026-os birtokbaadás: 27,7 M Ft.",
+    intro: "Közvetlenül tőlem, 1/1 tulajdonostól — jutalék és közvetítői díj nincs. Az irányár a jelenlegi szerény berendezéssel együtt értendő. A novemberi bevezető sáv lezárult — a jelenlegi irányár a legalacsonyabb belépő a következő szezonig. Az irányár keddenként 0:01-kor hetente pontosan 450.000 Ft-tal emelkedik, a ~29,5–30,2 M Ft szezonális sáv felé. Kedvezményes irányár (2027. januári átadás, 2026-os szerződés): 27,1 M Ft — foglaló 2.710.000 Ft (10%) aláíráskor; maradék 24.390.000 Ft 2027. január 4–8. között. Azonnali, 2026-os birtokbaadás: 27,7 M Ft.",
     standardLabel: "Azonnali irányár, 2026",
     standardPrice: "27,7 M Ft",
     standardFull: "27.700.000 Ft",
@@ -336,7 +336,7 @@ const hu = {
     items: [
       { q: "Van jutalék vagy közvetítői díj?", a: "Nincs. Sem jutalék, sem közvetítői díj — közvetlenül tőlem, 1/1 tulajdonostól veszed. A kedvezményes irányár 2026-os szerződéskötéshez és 2027. januári átadáshoz kötött." },
       { q: "Mi marad a házban?", a: "A jelenlegi szerény berendezés a házban marad, az irányár ezzel együtt értendő. A tárolókból a személyes tárgyaimat elszállítom." },
-      { q: "Hogyan épül fel a 27,1 M Ft, és miért emelkedik hetente?", a: "A novemberi bevezető sáv lezárult — a jelenlegi irányár a legalacsonyabb belépő a következő szezonig. Ettől a héttől az irányár minden héten emelkedik (jellemzően 400–500 ezer Ft/hét) a ~29,5–30,2 M Ft szezonális sáv felé; a mentett hirdetés követői átlátható értesítést kapnak a menetrendről. 2026. december 31-ig megkötött szerződésnél a kedvezményes irányár jelenleg 27.100.000 Ft. A foglaló 2.710.000 Ft (10%) aláíráskor fizetendő. A második részlet 24.390.000 Ft 2027. január 4–8. között esedékes, a földhivatali benyújtással és a birtokbaadással egyidejűleg. Az azonnali, 2026-os birtokbaadás 27.700.000 Ft. Az irányár a jelenlegi berendezéssel együtt értendő." },
+      { q: "Hogyan épül fel a 27,1 M Ft, és miért emelkedik hetente?", a: "A novemberi bevezető sáv lezárult — a jelenlegi irányár a legalacsonyabb belépő a következő szezonig. Az irányár keddenként 0:01-kor hetente pontosan 450.000 Ft-tal emelkedik, a ~29,5–30,2 M Ft szezonális sáv felé; a mentett hirdetés követői átlátható értesítést kapnak a menetrendről. 2026. december 31-ig megkötött szerződésnél a kedvezményes irányár jelenleg 27.100.000 Ft. A foglaló 2.710.000 Ft (10%) aláíráskor fizetendő. A második részlet 24.390.000 Ft 2027. január 4–8. között esedékes, a földhivatali benyújtással és a birtokbaadással egyidejűleg. Az azonnali, 2026-os birtokbaadás 27.700.000 Ft. Az irányár a jelenlegi berendezéssel együtt értendő." },
       { q: "Azonnal használatba vehetem a faházat?", a: "A 27,7 M Ft irányárnál a birtokbaadás 2026-ban kérhető. A 27,1 M Ft irányárnál a birtokbaadás 2027. január 4–8. között esedékes. A felső teraszon álló 28 m²-es faház azonnal használható bázis az építkezés idejére. A megépülő új ház saját otthonként vagy hosszú távra kiadható lakóházként hasznosítható." },
       { q: "Mit jelent az Lke-4 beépíthetőség?", a: "Belterületi Lke-4 övezet: 30%-os beépíthetőség, max. 4,5 m építménymagasság. Pár éve még üdülőövezet volt 15%-kal. A 8/2025. változtatási tilalom ezt a telket nem érinti, és visszaminősítés nem fenyegeti." },
       { q: "Milyen közművek vannak?", a: "Vezetékes ivóvíz (kiépített hálózatra kötve), villany, cserépkályha, HÉSZ 42. § szerinti zárt szennyvíztároló. Kommunális szemétszállítás hetente." },
@@ -455,7 +455,7 @@ const en: Copy = localeCopy({
   ],
   sellerRole: "Sole owner · direct contact",
   hero: {
-    badge: "November tier closed · weekly step",
+    badge: "Introductory tier · weekly step",
     title: "In-settlement residential building plot (1046 m², Lke-4) in Kismaros-Börzsönyliget – with an immediately usable, fully serviced wooden house",
     lead: "On the sunnier side of Börzsönyliget, at the end of a quiet cul-de-sac, inside a Natura 2000 area, I am selling my 1046 m², solely owned, unencumbered plot among ancient oaks. Stable Lke-4 residential zoning (30% buildability); decree 8/2025 does not apply, and this part of Kismaros is not facing downzoning. I am looking for a like-minded, nature- and order-respecting street neighbour for the long term — whether for building your own home or for long-term letting.",
     place: "Kismaros-Börzsönyliget, end of a cul-de-sac, a 1046 m² private plot.",
@@ -595,7 +595,7 @@ const en: Copy = localeCopy({
   },
   pricing: {
     heading: "Guide price and payment schedule",
-    intro: "Directly from me, the sole owner — no commission and no intermediary fee. The guide price includes the current modest furnishings. The November introductory tier has closed — the current guide price is the lowest entry until the next season, and from this week it rises every week (typically HUF 400–500 thousand/week) toward the ~29.5–30.2 million HUF seasonal band. Preferential guide price (January 2027 handover, 2026 contract): 27.1 million HUF — deposit HUF 2,710,000 (10%) on signing; balance HUF 24,390,000 between 4 and 8 January 2027. Immediate 2026 handover: 27.7 million HUF.",
+    intro: "Directly from me, the sole owner — no commission and no intermediary fee. The guide price includes the current modest furnishings. The November introductory tier has closed — the current guide price is the lowest entry until the next season. The guide price rises by exactly HUF 450,000 every week, on Tuesdays at 00:01, toward the ~29.5–30.2 million HUF seasonal band. Preferential guide price (January 2027 handover, 2026 contract): 27.1 million HUF — deposit HUF 2,710,000 (10%) on signing; balance HUF 24,390,000 between 4 and 8 January 2027. Immediate 2026 handover: 27.7 million HUF.",
     standardLabel: "Immediate guide price, 2026",
     standardPrice: "27.7 million HUF",
     standardFull: "HUF 27,700,000",
@@ -680,7 +680,7 @@ const en: Copy = localeCopy({
     items: [
       { q: "Is there a commission or intermediary fee?", a: "No. Neither commission nor intermediary fee — you buy directly from me, the sole owner. The preferential guide price is tied to a 2026 contract and January 2027 handover." },
       { q: "What stays in the house?", a: "The current modest furnishings stay, and the guide price includes them. I will remove my personal items from the storage spaces." },
-      { q: "How is the 27.1 million HUF structured, and why the weekly step?", a: "The November introductory tier has closed — the current guide price is the lowest entry until the next season. From this week onward it rises every week (typically HUF 400–500 thousand/week) toward the ~29.5–30.2 million HUF seasonal band; saved-listing followers receive transparent schedule notifications. With a contract until 31 December 2026, the preferential guide price is currently HUF 27,100,000. The deposit of HUF 2,710,000 (10%) is paid on signing. The second instalment of HUF 24,390,000 is due between 4 and 8 January 2027, together with the Land Registry filing and handover of possession. Immediate 2026 handover is HUF 27,700,000. The guide price includes the current furnishings." },
+      { q: "How is the 27.1 million HUF structured, and why the weekly step?", a: "The November introductory tier has closed — the current guide price is the lowest entry until the next season. The guide price rises by exactly HUF 450,000 every week, on Tuesdays at 00:01, toward the ~29.5–30.2 million HUF seasonal band; saved-listing followers receive transparent schedule notifications. With a contract until 31 December 2026, the preferential guide price is currently HUF 27,100,000. The deposit of HUF 2,710,000 (10%) is paid on signing. The second instalment of HUF 24,390,000 is due between 4 and 8 January 2027, together with the Land Registry filing and handover of possession. Immediate 2026 handover is HUF 27,700,000. The guide price includes the current furnishings." },
       { q: "Can I use the wooden house immediately?", a: "At the 27.7 million HUF guide price, possession can be taken in 2026. At 27.1 million HUF, possession is between 4 and 8 January 2027. The 28 m² wooden house on the upper terrace is an immediately usable base during construction. The new house can be a permanent home or a long-term rental." },
       { q: "What does Lke-4 buildability mean?", a: "In-settlement Lke-4 zone: 30% buildability, max. 4.5 m building height. A few years ago it was a holiday zone at 15%. Decree 8/2025 does not apply, and downzoning is not on the table." },
       { q: "What utilities are in place?", a: "Mains drinking water (connected to the network), electricity, a tile stove, and closed sewage storage under HÉSZ 42. §. Weekly household waste collection." },
@@ -792,7 +792,7 @@ const de: Copy = localeCopy({
   tagline: "Die sonnigere Seite von Börzsönyliget",
   sellerRole: "Alleineigentümer · direkter Kontakt",
   hero: {
-    badge: "November-Stufe geschlossen · Wochenschritt",
+    badge: "Einführungsstufe · wöchentlicher Schritt",
     title: "Wohnbaugrundstück im Innenbereich (1046 m², Lke-4) in Kismaros-Börzsönyliget – mit sofort nutzbarem, voll erschlossenem Holzhaus",
     lead: "Auf der sonnigeren Seite von Börzsönyliget, am Ende einer ruhigen Sackgasse, innerhalb eines Natura-2000-Gebiets, biete ich mein 1046 m² großes, alleiniges, lastenfreies Grundstück im alten Eichenwald an. Stabile Wohnzone Lke-4 (30 % Bebaubarkeit); die Verordnung 8/2025 gilt nicht, und dieser Teil von Kismaros ist nicht von einer Rückstufung bedroht. Ich suche einen wertverbundenen, natur- und ordnungsliebenden Straßenmitbewohner auf lange Sicht — für den Eigenheimbau oder für langfristige Vermietung.",
     place: "Kismaros-Börzsönyliget, Ende einer Sackgasse, 1046 m² Eigengrundstück.",
@@ -932,7 +932,7 @@ const de: Copy = localeCopy({
   },
   pricing: {
     heading: "Richtpreis und Zahlungsplan",
-    intro: "Direkt von mir, dem Alleineigentümer — ohne Provision und ohne Vermittlergebühr. Der Richtpreis versteht sich einschließlich der vorhandenen bescheidenen Einrichtung. Die November-Einführungsstufe ist geschlossen — der aktuelle Richtpreis ist der niedrigste Einstieg bis zur nächsten Saison, und ab dieser Woche steigt er jede Woche (typisch 400–500 Tsd. HUF/Woche) Richtung ~29,5–30,2 Mio. HUF Saisonband. Vorzugsrichtpreis (Übergabe Januar 2027, Vertrag 2026): 27,1 Mio. HUF — Anzahlung 2.710.000 HUF (10 %) bei Unterschrift; Rest 24.390.000 HUF zwischen dem 4. und 8. Januar 2027. Sofortige Übergabe 2026: 27,7 Mio. HUF.",
+    intro: "Direkt von mir, dem Alleineigentümer — ohne Provision und ohne Vermittlergebühr. Der Richtpreis versteht sich einschließlich der vorhandenen bescheidenen Einrichtung. Die November-Einführungsstufe ist geschlossen — der aktuelle Richtpreis ist der niedrigste Einstieg bis zur nächsten Saison. Der Richtpreis steigt jeden Dienstag um 0:01 Uhr um genau 450.000 HUF, Richtung ~29,5–30,2 Mio. HUF Saisonband. Vorzugsrichtpreis (Übergabe Januar 2027, Vertrag 2026): 27,1 Mio. HUF — Anzahlung 2.710.000 HUF (10 %) bei Unterschrift; Rest 24.390.000 HUF zwischen dem 4. und 8. Januar 2027. Sofortige Übergabe 2026: 27,7 Mio. HUF.",
     standardLabel: "Sofort-Richtpreis, 2026",
     standardPrice: "27,7 Mio. HUF",
     standardFull: "27.700.000 HUF",
@@ -1017,7 +1017,7 @@ const de: Copy = localeCopy({
     items: [
       { q: "Gibt es Provision oder Vermittlergebühr?", a: "Nein. Weder Provision noch Vermittlergebühr — du kaufst direkt von mir, dem Alleineigentümer. Der Vorzugsrichtpreis gilt für Vertrag 2026 und Übergabe im Januar 2027." },
       { q: "Was bleibt im Haus?", a: "Die vorhandene bescheidene Einrichtung bleibt, der Richtpreis versteht sich damit. Meine persönlichen Sachen aus den Lagern nehme ich mit." },
-      { q: "Wie setzt sich 27,1 Mio. HUF zusammen, und warum der Wochenschritt?", a: "Die November-Einführungsstufe ist geschlossen — der aktuelle Richtpreis ist der niedrigste Einstieg bis zur nächsten Saison. Ab dieser Woche steigt er jede Woche (typisch 400–500 Tsd. HUF/Woche) Richtung ~29,5–30,2 Mio. HUF Saisonband; Wer die Anzeige speichert, erhält transparente Benachrichtigungen zum Zeitplan. Bei einem Vertrag bis 31. Dezember 2026 beträgt der Vorzugsrichtpreis derzeit 27.100.000 HUF. Die Anzahlung von 2.710.000 HUF (10 %) ist bei der Unterschrift fällig. Die zweite Rate von 24.390.000 HUF ist zwischen dem 4. und 8. Januar 2027 fällig, zusammen mit der Einreichung beim Grundbuchamt und der Besitzübergabe. Sofortige Übergabe 2026: 27.700.000 HUF. Der Richtpreis versteht sich einschließlich der vorhandenen Einrichtung." },
+      { q: "Wie setzt sich 27,1 Mio. HUF zusammen, und warum der Wochenschritt?", a: "Die November-Einführungsstufe ist geschlossen — der aktuelle Richtpreis ist der niedrigste Einstieg bis zur nächsten Saison. Der Richtpreis steigt jeden Dienstag um 0:01 Uhr um genau 450.000 HUF, Richtung ~29,5–30,2 Mio. HUF Saisonband; wer die Anzeige speichert, erhält transparente Benachrichtigungen zum Zeitplan. Bei einem Vertrag bis 31. Dezember 2026 beträgt der Vorzugsrichtpreis derzeit 27.100.000 HUF. Die Anzahlung von 2.710.000 HUF (10 %) ist bei der Unterschrift fällig. Die zweite Rate von 24.390.000 HUF ist zwischen dem 4. und 8. Januar 2027 fällig, zusammen mit der Einreichung beim Grundbuchamt und der Besitzübergabe. Sofortige Übergabe 2026: 27.700.000 HUF. Der Richtpreis versteht sich einschließlich der vorhandenen Einrichtung." },
       { q: "Kann ich das Holzhaus sofort nutzen?", a: "Beim Richtpreis von 27,7 Mio. HUF kann die Übergabe 2026 erfolgen. Bei 27,1 Mio. HUF liegt sie zwischen dem 4. und 8. Januar 2027. Das 28-m²-Holzhaus auf der oberen Terrasse ist sofort nutzbare Basis für die Bauzeit. Das neue Haus ist Eigenheim oder langfristige Vermietung." },
       { q: "Was bedeutet die Bebaubarkeit Lke-4?", a: "Zone Lke-4 im Innenbereich: 30 % Bebaubarkeit, max. 4,5 m Gebäudehöhe. Vor ein paar Jahren war es noch Erholungsgebiet mit 15 %. Die Veränderungssperre 8/2025 gilt nicht, und eine Rückstufung droht nicht." },
       { q: "Welche Versorgung gibt es?", a: "Leitungswasser (an das Trinkwassernetz angeschlossen), Strom, Kachelofen und geschlossene Abwassersammlung nach HÉSZ 42. §. Hausmüll wöchentlich." },

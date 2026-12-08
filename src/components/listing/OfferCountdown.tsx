@@ -47,14 +47,14 @@ export function OfferCountdown({ tone = "dark" }: { tone?: "dark" | "light" }) {
   if (!deadlineMs) return null;
 
   if (now === null) {
-    return <div className={`mt-4 h-[92px] rounded-lg border ${frame}`} aria-hidden />;
+    return <div className={`mt-3 h-[72px] rounded-lg border ${frame}`} aria-hidden />;
   }
 
   const time = remaining(now, deadlineMs);
   if (time.expired) return null;
 
   return (
-    <div className="mt-4">
+    <div className="mt-3">
       <p className={`text-xs font-semibold uppercase tracking-[0.14em] ${caption}`}>{t.countdown.until}</p>
       <div
         className="mt-2 grid grid-cols-3 gap-2"
@@ -63,7 +63,7 @@ export function OfferCountdown({ tone = "dark" }: { tone?: "dark" | "light" }) {
       >
         {units.map(([label, key]) => (
           <div key={key} className={`rounded-md border px-2 py-2 text-center ${frame}`}>
-            <span className={`block text-2xl font-semibold tabular-nums sm:text-3xl ${number}`}>
+            <span className={`block text-lg font-semibold tabular-nums sm:text-xl ${number}`}>
               {String(time[key]).padStart(2, "0")}
             </span>
             <span className="mx-auto mt-1 inline-block rounded-sm bg-[#efe8db] px-1.5 py-0.5 text-[11px] font-medium uppercase tracking-wide text-[#241f18]">
