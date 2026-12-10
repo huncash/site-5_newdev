@@ -20,7 +20,6 @@ import Link from "next/link";
 import { useEffect, useId, useState, type MouseEvent, type ReactNode } from "react";
 
 import { EnquiryForm } from "@/components/listing/EnquiryForm";
-import { OfferCountdown } from "@/components/listing/OfferCountdown";
 import { PricePathChart } from "@/components/listing/PricePathChart";
 import {
   ListingMobileContact,
@@ -248,18 +247,12 @@ export function PropertyLanding() {
                   <p className="mt-2 text-xs leading-relaxed text-[#f7f1e6] sm:text-sm">{t.hero.place}</p>
                   <div className="mt-4">
                     <PricePathChart />
-                    <OfferCountdown tone="light" captionClassName="text-[#f7f1e6]" />
-                    {offer.deferred ? (
-                      <p className="mt-3 text-xs leading-relaxed text-[#f7f1e6] sm:text-sm">
-                        <strong className="font-semibold text-[#e8b84a]">
-                          {t.hero.specialLabel}: {t.hero.specialPrice}.
-                        </strong>
-                      </p>
+                    {t.countdown.until ? (
+                      <p className="mt-3 text-xs leading-relaxed text-[#f7f1e6] sm:text-sm">{t.countdown.until}</p>
                     ) : null}
-                    <p className="mt-1 text-xs leading-relaxed text-[#f7f1e6] sm:text-sm">
+                    <p className="mt-2 text-xs leading-relaxed text-[#f7f1e6] sm:text-sm">
                       <strong className="font-semibold text-[#e8b84a]">
-                        {t.hero.immediateLabel}: {t.hero.immediatePrice}
-                        {offer.deferred ? ` (${t.hero.premiumDelta}).` : "."}
+                        {t.hero.immediateLabel}: {t.hero.immediatePrice}.
                       </strong>
                     </p>
                     {eurNote ? <p className="mt-2 text-xs leading-relaxed text-[#f7f1e6]/85">{eurNote}</p> : null}
@@ -623,7 +616,6 @@ export function PropertyLanding() {
             <h2 className="text-base font-medium md:text-lg">{t.pricing.heading}</h2>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#5a5146] sm:text-base">{t.pricing.intro}</p>
             {eurNote ? <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[#6b6154]">{eurNote}</p> : null}
-            <OfferCountdown tone="light" />
 
             <dl className={`mt-8 grid max-w-3xl gap-4 ${offer.deferred ? "sm:grid-cols-2" : ""}`}>
               <div className="rounded-lg border border-[#d4c9b5] bg-[#efe8db] p-5">

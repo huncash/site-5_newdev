@@ -4,17 +4,12 @@ import { useId, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as
 
 import { useI18n } from "@/lib/i18n";
 import type { Lang } from "@/lib/copy";
-import {
-  formatFull,
-  formatShort,
-  seasonGuideBand,
-  winterGuideSteps,
-  type ResolvedOffer,
-} from "@/lib/pricingConfig";
+import { formatShort, type ResolvedOffer } from "@/lib/pricingConfig";
 
-/** Narrative anchors before the winter floor. December steps come from the pricing engine. */
+/** Narrative anchors. The trough is the November 2026 low; the live price comes from the offer. */
 const OPENING_HUF = 40_000_000;
 const STABLE_HUF = 38_000_000;
+const TROUGH_HUF = 27_100_000;
 
 const HEIGHT = 214;
 const PAD_L = 36;
@@ -30,8 +25,6 @@ const MONTHS: Record<Lang, readonly string[]> = {
   en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
   de: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
 };
-
-const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
 
 type Kind = "history" | "current" | "forecast";
 
@@ -58,7 +51,6 @@ type Copy = {
   yUnit: string;
   legendActual: string;
   legendCurrent: string;
-  legendForecast: string;
   kicker: string;
   openPeriod: string;
   openTick: string;
@@ -83,23 +75,18 @@ type Copy = {
   stallTick: string;
   stallTickNarrow: string;
   stallNote: string;
-  seasonPeriod: string;
-  seasonTick: string;
-  seasonTickNarrow: string;
-  seasonNote: string;
-  boundary: string;
-  pastNote: string;
-  currentNote: (step: string) => string;
-  futureNote: (step: string) => string;
+  nowPeriod: string;
+  nowTick: string;
+  nowTickNarrow: string;
+  nowNote: string;
 };
 
 const TEXT: Record<Lang, Copy> = {
   hu: {
-    summary: "Irányár alakulása 2025 elejétől a 2027-es szezonkezdetig",
+    summary: "Irányár alakulása 2025 elejétől a jelenlegi holtszezonig",
     yUnit: "M Ft",
     legendActual: "Tény irányár",
-    legendCurrent: "Aktuális hét",
-    legendForecast: "Ütemezett heti emelés",
+    legendCurrent: "Aktuális irányár",
     kicker: "Aktuális irányár",
     openPeriod: "2025 eleje",
     openTick: "2025. Q1",
@@ -125,21 +112,16 @@ const TEXT: Record<Lang, Copy> = {
     stallTick: "stagnálás",
     stallTickNarrow: "stagn.",
     stallNote: "A mélypont után körülbelül egy hétig vízszintesen stagnált, és nem mozdult el azonnal.",
-    seasonPeriod: "2027. január 1.",
-    seasonTick: "2027. jan.",
-    seasonTickNarrow: "jan.",
-    seasonNote: "Innentől csak azonnali birtokbaadás van, egy összegben történő utalással, külön +600 000 Ft-os felár nélkül.",
-    boundary: "Csak azonnali átadás, 1 összegben (+600k felár nélkül)",
-    pastNote: "A stagnálás utáni emelkedés egyik heti lépcsője.",
-    currentNote: (step) => `Aktuális heti lépcső: keddenként 0:01-kor +${step}.`,
-    futureNote: (step) => `Ütemezett heti emelés: kedden 0:01-kor +${step}.`,
+    nowPeriod: "Jelenlegi holtszezon",
+    nowTick: "most",
+    nowTickNarrow: "most",
+    nowNote: "Gyors, soron kívüli holtszezon-árazás, azonnali birtokbaadási lehetőséggel, külön felár nélkül.",
   },
   en: {
-    summary: "Guide price from early 2025 to the 2027 season start",
+    summary: "Guide price from early 2025 to the current off-season price",
     yUnit: "M HUF",
     legendActual: "Actual guide price",
-    legendCurrent: "Current week",
-    legendForecast: "Scheduled weekly rise",
+    legendCurrent: "Current guide price",
     kicker: "Current guide price",
     openPeriod: "Early 2025",
     openTick: "2025 Q1",
@@ -165,21 +147,16 @@ const TEXT: Record<Lang, Copy> = {
     stallTick: "flat week",
     stallTickNarrow: "flat",
     stallNote: "After the low it stayed flat for about a week and did not move at once.",
-    seasonPeriod: "1 January 2027",
-    seasonTick: "Jan ’27",
-    seasonTickNarrow: "Jan",
-    seasonNote: "From this date there is only immediate handover, paid as a lump sum, with no separate HUF 600,000 surcharge.",
-    boundary: "Immediate handover only, lump sum (no +600k surcharge)",
-    pastNote: "One weekly step of the rise after the flat week.",
-    currentNote: (step) => `Current weekly step: ${step} every Tuesday at 00:01.`,
-    futureNote: (step) => `Scheduled weekly rise of ${step}, on Tuesday at 00:01.`,
+    nowPeriod: "Current off-season",
+    nowTick: "now",
+    nowTickNarrow: "now",
+    nowNote: "A quick, out-of-schedule off-season price, with immediate handover available and no separate surcharge.",
   },
   de: {
-    summary: "Richtpreis von Anfang 2025 bis zum Saisonstart 2027",
+    summary: "Richtpreis von Anfang 2025 bis zum aktuellen Nebensaisonpreis",
     yUnit: "Mio.",
     legendActual: "Bisheriger Richtpreis",
-    legendCurrent: "Aktuelle Woche",
-    legendForecast: "Geplante Wochenanhebung",
+    legendCurrent: "Aktueller Richtpreis",
     kicker: "Aktueller Richtpreis",
     openPeriod: "Anfang 2025",
     openTick: "Q1 2025",
@@ -205,38 +182,12 @@ const TEXT: Record<Lang, Copy> = {
     stallTick: "Stillstand",
     stallTickNarrow: "Stillst.",
     stallNote: "Nach dem Tief blieb der Preis etwa eine Woche waagerecht und bewegte sich nicht sofort.",
-    seasonPeriod: "1. Januar 2027",
-    seasonTick: "Jan. ’27",
-    seasonTickNarrow: "Jan.",
-    seasonNote: "Ab diesem Datum gibt es nur die Sofortübergabe, als Einmalzahlung, ohne separaten Aufschlag von 600.000 HUF.",
-    boundary: "Nur Sofortübergabe, Einmalzahlung (ohne +600k Aufschlag)",
-    pastNote: "Eine Wochenstufe des Anstiegs nach dem Stillstand.",
-    currentNote: (step) => `Aktuelle Wochenstufe: jeden Dienstag um 0:01 Uhr +${step}.`,
-    futureNote: (step) => `Geplante Wochenanhebung: dienstags um 0:01 Uhr +${step}.`,
+    nowPeriod: "Aktuelle Nebensaison",
+    nowTick: "jetzt",
+    nowTickNarrow: "jetzt",
+    nowNote: "Schnelle, außerplanmäßige Nebensaison-Preisstellung, mit möglicher Sofortübergabe und ohne separaten Aufschlag.",
   },
 };
-
-function civilParts(civil: string): { year: number; month: number; day: number } {
-  const [year, month, day] = civil.split("-").map(Number);
-  return { year, month, day };
-}
-
-function civilPeriod(lang: Lang, civil: string): string {
-  const { year, month, day } = civilParts(civil);
-  const name = MONTHS[lang][month - 1];
-  if (lang === "hu") return `${year}. ${name} ${day}.`;
-  if (lang === "de") return `${day}. ${name} ${year}`;
-  return `${name} ${day}, ${year}`;
-}
-
-function civilTick(lang: Lang, civil: string): string {
-  const { month, day } = civilParts(civil);
-  const dd = String(day).padStart(2, "0");
-  const mm = String(month).padStart(2, "0");
-  if (lang === "en") return `${MONTHS_SHORT[month - 1]} ${day}`;
-  if (lang === "de") return `${dd}.${mm}.`;
-  return `${mm}.${dd}.`;
-}
 
 function glance(lang: Lang, huf: number): string {
   const short = formatShort(lang, huf);
@@ -322,13 +273,6 @@ function monthlyStepHuf(index: number): number {
 
 function buildPoints(lang: Lang, offer: ResolvedOffer, width: number): Point[] {
   const copy = TEXT[lang];
-  const steps = winterGuideSteps();
-  const floor = steps[0];
-  const climbs = steps.filter((step) => step.weekIndex > 0);
-  const band = seasonGuideBand();
-  const stepLabel = formatFull(lang, offer.weeklyStepHuf);
-  const floorIsCurrent = offer.phase === "winter" && offer.weekIndex <= 0;
-  const seasonIsCurrent = offer.phase === "season";
   const narrow = width < 520;
   const tick = (full: string, compact: string) => (narrow ? compact : full);
 
@@ -337,8 +281,7 @@ function buildPoints(lang: Lang, offer: ResolvedOffer, width: number): Point[] {
   const sepWeight = monthStart + (MONTHS_OF_DECLINE.length - 1) * monthGap;
   const troughWeight = sepWeight + (narrow ? 2.05 : 1.9);
   const stallWeight = troughWeight + (narrow ? 2.2 : 1.65);
-  const weekStart = stallWeight + (narrow ? 2.55 : 1.25);
-  const weekGap = 0.7;
+  const nowWeight = stallWeight + (narrow ? 2.4 : 1.85);
 
   const draft: Omit<Point, "x" | "y" | "showTick">[] = [
     {
@@ -409,61 +352,41 @@ function buildPoints(lang: Lang, offer: ResolvedOffer, width: number): Point[] {
   draft.push({
     id: "trough",
     weight: troughWeight,
-    huf: floor.deferredHuf,
+    huf: TROUGH_HUF,
     kind: "history",
     stepToNext: false,
     period: copy.troughPeriod,
     tick: tick(copy.troughTick, copy.troughTickNarrow),
     note: copy.troughNote,
-    price: formatShort(lang, floor.deferredHuf),
+    price: formatShort(lang, TROUGH_HUF),
     kicker: null,
     priority: 5,
   });
   draft.push({
     id: "stall",
     weight: stallWeight,
-    huf: floor.deferredHuf,
-    kind: floorIsCurrent ? "current" : "history",
+    huf: TROUGH_HUF,
+    kind: "history",
     stepToNext: false,
     period: copy.stallPeriod,
     tick: tick(copy.stallTick, copy.stallTickNarrow),
     note: copy.stallNote,
-    price: formatShort(lang, floor.deferredHuf),
-    kicker: floorIsCurrent ? copy.kicker : null,
-    priority: floorIsCurrent ? 6 : 4,
+    price: formatShort(lang, TROUGH_HUF),
+    kicker: null,
+    priority: 4,
   });
-
-  climbs.forEach((step, index) => {
-    const isCurrent = offer.phase === "winter" && step.weekIndex === offer.weekIndex;
-    const huf = isCurrent && offer.deferred ? offer.deferred.totalHuf : step.deferredHuf;
-    const kind: Kind = seasonIsCurrent ? "history" : isCurrent ? "current" : step.weekIndex < offer.weekIndex ? "history" : "forecast";
-    draft.push({
-      id: `week-${step.weekIndex}`,
-      weight: weekStart + index * weekGap,
-      huf,
-      kind,
-      stepToNext: false,
-      period: civilPeriod(lang, step.on),
-      tick: civilTick(lang, step.on),
-      note: isCurrent ? copy.currentNote(stepLabel) : kind === "forecast" ? copy.futureNote(stepLabel) : copy.pastNote,
-      price: formatShort(lang, huf),
-      kicker: isCurrent ? copy.kicker : null,
-      priority: isCurrent ? 6 : 2,
-    });
-  });
-
   draft.push({
-    id: "season",
-    weight: weekStart + climbs.length * weekGap + 0.55,
-    huf: band.deferredHuf,
-    kind: seasonIsCurrent ? "current" : "forecast",
+    id: "now",
+    weight: nowWeight,
+    huf: offer.immediateHuf,
+    kind: "current",
     stepToNext: false,
-    period: copy.seasonPeriod,
-    tick: tick(copy.seasonTick, copy.seasonTickNarrow),
-    note: copy.seasonNote,
-    price: formatShort(lang, band.deferredHuf),
-    kicker: seasonIsCurrent ? copy.kicker : null,
-    priority: seasonIsCurrent ? 6 : 5,
+    period: copy.nowPeriod,
+    tick: tick(copy.nowTick, copy.nowTickNarrow),
+    note: copy.nowNote,
+    price: formatShort(lang, offer.immediateHuf),
+    kicker: copy.kicker,
+    priority: 6,
   });
 
   const plotTop = PAD_T;
@@ -542,7 +465,6 @@ export function PricePathChart() {
   const actualPath = ribbon(actual);
   const forecastPath = ribbon(forecastLine);
   const current = points.find((point) => point.kind === "current") ?? null;
-  const boundaryPoint = points.find((point) => point.id === "season") ?? null;
   const drawOrder = [...points.filter((point) => point.kind !== "current"), ...(current ? [current] : [])];
 
   function onPlotMove(event: ReactPointerEvent<SVGSVGElement>) {
@@ -631,17 +553,6 @@ export function PricePathChart() {
                 strokeDasharray="5 4"
               />
             ) : null}
-            {boundaryPoint ? (
-              <line
-                x1={boundaryPoint.x}
-                x2={boundaryPoint.x}
-                y1={PAD_T}
-                y2={plotBottom}
-                stroke="#0f2e1f"
-                strokeWidth={1.5}
-                strokeDasharray="3 3"
-              />
-            ) : null}
             {current ? (
               <line
                 x1={current.x}
@@ -727,7 +638,6 @@ export function PricePathChart() {
             ) : null}
           </svg>
         ) : null}
-        {boundaryPoint ? <BoundaryNote x={boundaryPoint.x} width={width} text={copy.boundary} /> : null}
         {active ? <Tooltip point={active} width={width} /> : null}
       </div>
       <ul className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 px-1 text-[11px] leading-none text-[#5a5146]">
@@ -743,12 +653,6 @@ export function PricePathChart() {
             <circle cx="6" cy="6" r="4.5" fill="#e8b84a" stroke="#0f2e1f" strokeWidth="1.4" />
           </svg>
           {copy.legendCurrent}
-        </li>
-        <li className="inline-flex items-center gap-1.5">
-          <svg width="22" height="8" aria-hidden className="shrink-0">
-            <line x1="0" y1="4" x2="22" y2="4" stroke="#b8862f" strokeWidth="2" strokeDasharray="4 3" />
-          </svg>
-          {copy.legendForecast}
         </li>
       </ul>
     </figure>
@@ -769,20 +673,6 @@ function Chip({ x, y, label, width }: { x: number; y: number; label: string; wid
         {label}
       </text>
     </g>
-  );
-}
-
-function BoundaryNote({ x, width, text }: { x: number; width: number; text: string }) {
-  const boxW = width < 520 ? Math.min(150, Math.max(112, x - 48)) : Math.min(224, Math.max(160, x - 12));
-  const left = Math.max(4, Math.min(x - boxW - 6, width - boxW - 4));
-  return (
-    <div
-      className="pointer-events-none absolute z-[1] rounded-md border border-[#1a4530]/35 bg-[#fffdf8] px-1.5 py-1 text-[10px] leading-snug text-[#241f18]"
-      style={{ left, top: 2, width: boxW }}
-    >
-      <p className="font-semibold text-[#0f2e1f]">2027.01.01.</p>
-      <p>{text}</p>
-    </div>
   );
 }
 

@@ -147,7 +147,7 @@ const hu = {
     contextP1:
       "A Kismaros 8/2025. (IV. 14.) rendelet szerinti változtatási tilalom ezt az Lke-4 telket nem érinti, és Kismaros ezen részét övezeti visszaminősítés nem fenyegeti. Míg a környéken több telek hálózati ivóvíz nélkül áll, vagy tilalommal érintett, itt már megvan a stabil Lke-4 lakóövezeti besorolás (30%-os beépíthetőség — pár éve még üdülőövezet volt 15%-kal) és a kiépített infrastruktúra a felső házban: vezetékes ivóvíz, villany, a HÉSZ 42. § szerinti zárt szennyvíztároló és cserépkályha.",
     contextP2:
-      "Hosszabb távon a belterületi, koncentráltabb beépülés és a rendezettebb kertvárosias lakójelleg a reális irány. Ugyanakkor őszinte ökológiai kép: a meredek börzsönyi andezit lejtőn és a száraz időszakokban természetes faállomány-váltás, széldöntés is előfordul egy évtized alatt — ez figyelmes telekgazdálkodást kér, és támogatja a részben önfenntartó tartalék megoldásokat is.",
+      "Hosszabb távon a belterületi, koncentráltabb beépülés és a rendezettebb kertvárosias lakójelleg a reális irány.",
     localTitle: "Turistatérkép — telek és túraútvonalak",
     localLead: "OpenTopoMap: a telek helye és a Börzsöny sűrű túraútvonal-hálózata. A kapun kilépve 500 méteren belül elérhetők a völgy és a dombtető ösvényei.",
     localCaption: "Hörcsög utca vége, Kismaros-Börzsönyliget. A jelölés a hirdetett telket mutatja; a környező vonalak a turistaútvonalakat.",
@@ -340,8 +340,6 @@ const hu = {
       { q: "Azonnal használatba vehetem a faházat?", a: "A 27,7 M Ft irányárnál a birtokbaadás 2026-ban kérhető. A 27,1 M Ft irányárnál a birtokbaadás 2027. január 4–8. között esedékes. A felső teraszon álló 28 m²-es faház azonnal használható bázis az építkezés idejére. A megépülő új ház saját otthonként vagy hosszú távra kiadható lakóházként hasznosítható." },
       { q: "Mit jelent az Lke-4 beépíthetőség?", a: "Belterületi Lke-4 övezet: 30%-os beépíthetőség, max. 4,5 m építménymagasság. Pár éve még üdülőövezet volt 15%-kal. A 8/2025. változtatási tilalom ezt a telket nem érinti, és visszaminősítés nem fenyegeti." },
       { q: "Milyen közművek vannak?", a: "Vezetékes ivóvíz (kiépített hálózatra kötve), villany, cserépkályha, HÉSZ 42. § szerinti zárt szennyvíztároló. Kommunális szemétszállítás hetente." },
-      { q: "Mire számítsak a lejtős, erdős teleken?", a: "A meredek börzsönyi andezit lejtőn és a száraz időszakokban természetes faállomány-váltás, széldöntés is előfordulhat egy évtized alatt. Ez figyelmes telekgazdálkodást kér, és támogatja a részben önfenntartó tartalék megoldásokat is." },
-      { q: "Hitelezhető a telek?", a: "Belterületi építési telek, ezért a bankok telekvásárlási hitele a gyakorlatban elérhető, a beépítetlen jelleg miatt jellemzően 30–50% önerővel. Ha később lakóházat építesz, a telken lévő tulajdonod a lakóház-építési hitelnél beszámítható az önerőbe." },
       { q: "Tiszta a jogi háttér?", a: "Lke-4 övezet, és a Kismaros 8/2025. (IV. 14.) önkormányzati rendelet szerinti változtatási tilalom nem érinti. Tehermentes. Tulajdoni lapot kérésre megmutatok." },
     ],
   },
@@ -490,7 +488,7 @@ const en: Copy = localeCopy({
     contextP1:
       "The Kismaros 8/2025. (IV. 14.) development moratorium does not apply to this Lke-4 plot, and this part of Kismaros is not facing downzoning. Nearby, several plots lack mains drinking water or sit under the moratorium — here you already have stable Lke-4 residential zoning (30% buildability; a few years ago it was a holiday zone at 15%) and services in the upper house: mains water, electricity, closed sewage storage under HÉSZ 42. §, and a tile stove.",
     contextP2:
-      "Over the longer term, more concentrated in-settlement living points toward a calmer, garden-suburb residential character. The honest ecological picture: on steep Börzsöny andesite slopes and in dry spells, natural tree turnover and windfall can occur over a decade — that asks for mindful plot stewardship, and also supports partly self-sustaining backup solutions.",
+      "Over the longer term, more concentrated in-settlement living points toward a calmer, garden-suburb residential character.",
     localTitle: "Walking map — plot and trails",
     localLead: "OpenTopoMap: the plot and the dense Börzsöny trail network. Within 500 metres of the gate you reach the valley and ridge paths.",
     localCaption: "End of Hörcsög utca, Kismaros-Börzsönyliget. The marker is the plot; the lines are hiking trails.",
@@ -684,8 +682,6 @@ const en: Copy = localeCopy({
       { q: "Can I use the wooden house immediately?", a: "At the 27.7 million HUF guide price, possession can be taken in 2026. At 27.1 million HUF, possession is between 4 and 8 January 2027. The 28 m² wooden house on the upper terrace is an immediately usable base during construction. The new house can be a permanent home or a long-term rental." },
       { q: "What does Lke-4 buildability mean?", a: "In-settlement Lke-4 zone: 30% buildability, max. 4.5 m building height. A few years ago it was a holiday zone at 15%. Decree 8/2025 does not apply, and downzoning is not on the table." },
       { q: "What utilities are in place?", a: "Mains drinking water (connected to the network), electricity, a tile stove, and closed sewage storage under HÉSZ 42. §. Weekly household waste collection." },
-      { q: "What should I expect on a sloping woodland plot?", a: "On steep Börzsöny andesite slopes and in dry spells, natural tree turnover and windfall can occur over a decade. That asks for mindful plot stewardship, and it also supports partly self-sustaining backup solutions." },
-      { q: "Can the plot be financed?", a: "It is a building plot inside the town boundary, so bank finance for a plot purchase is available in practice, typically with 30–50% equity because it is not yet fully built. If you later build a house, your ownership of the plot can count toward the equity of a construction loan." },
       { q: "Is the legal background clear?", a: "Lke-4 zone, and the Kismaros development moratorium under decree 8/2025. (IV. 14.) does not apply. Unencumbered. I will show the title deed on request." },
     ],
   },
@@ -827,7 +823,7 @@ const de: Copy = localeCopy({
     contextP1:
       "Die Veränderungssperre der Gemeinde Kismaros nach Verordnung 8/2025. (IV. 14.) gilt für dieses Lke-4-Grundstück nicht, und dieser Teil von Kismaros ist nicht von einer Rückstufung bedroht. In der Umgebung stehen mehrere Grundstücke ohne Netztrinkwasser oder unter der Sperre — hier gibt es bereits die stabile Wohnzone Lke-4 (30 % Bebaubarkeit; vor ein paar Jahren war es noch Erholungsgebiet mit 15 %) und die Versorgung im oberen Haus: Leitungswasser, Strom, geschlossenen Abwassertank nach HÉSZ 42. § und einen Kachelofen.",
     contextP2:
-      "Langfristig deutet die verdichtete Innenbereichsnutzung auf einen ruhigeren, gartenstadtartigen Wohncharakter. Das ehrliche ökologische Bild: am steilen Börzsöny-Andesithang und in Trockenperioden kann über ein Jahrzehnt natürlicher Baumbestandswechsel und Windwurf vorkommen — das verlangt achtsame Grundstückspflege und unterstützt zugleich teils selbstversorgende Notlösungen.",
+      "Langfristig deutet die verdichtete Innenbereichsnutzung auf einen ruhigeren, gartenstadtartigen Wohncharakter.",
     localTitle: "Wanderkarte — Grundstück und Wege",
     localLead: "OpenTopoMap: das Grundstück und das dichte Wegenetz des Börzsöny. 500 Meter vom Tor entfernt beginnen die Pfade ins Tal und auf den Rücken.",
     localCaption: "Ende der Hörcsög utca, Kismaros-Börzsönyliget. Die Markierung ist das Grundstück, die Linien sind Wanderwege.",
@@ -1021,8 +1017,6 @@ const de: Copy = localeCopy({
       { q: "Kann ich das Holzhaus sofort nutzen?", a: "Beim Richtpreis von 27,7 Mio. HUF kann die Übergabe 2026 erfolgen. Bei 27,1 Mio. HUF liegt sie zwischen dem 4. und 8. Januar 2027. Das 28-m²-Holzhaus auf der oberen Terrasse ist sofort nutzbare Basis für die Bauzeit. Das neue Haus ist Eigenheim oder langfristige Vermietung." },
       { q: "Was bedeutet die Bebaubarkeit Lke-4?", a: "Zone Lke-4 im Innenbereich: 30 % Bebaubarkeit, max. 4,5 m Gebäudehöhe. Vor ein paar Jahren war es noch Erholungsgebiet mit 15 %. Die Veränderungssperre 8/2025 gilt nicht, und eine Rückstufung droht nicht." },
       { q: "Welche Versorgung gibt es?", a: "Leitungswasser (an das Trinkwassernetz angeschlossen), Strom, Kachelofen und geschlossene Abwassersammlung nach HÉSZ 42. §. Hausmüll wöchentlich." },
-      { q: "Womit muss ich am Hangwald rechnen?", a: "Am steilen Börzsöny-Andesithang und in Trockenperioden kann über ein Jahrzehnt natürlicher Baumbestandswechsel und Windwurf vorkommen. Das verlangt achtsame Grundstückspflege und unterstützt zugleich teils selbstversorgende Notlösungen." },
-      { q: "Ist das Grundstück finanzierbar?", a: "Es ist ein Baugrundstück im Ortsgebiet, deshalb ist ein Grundstückskaufkredit in der Bankpraxis möglich, wegen des noch nicht voll bebauten Charakters typischerweise mit 30–50 % Eigenkapital. Baust du später ein Wohnhaus, kann dein Eigentum am Grundstück beim Baukredit als Eigenkapital angerechnet werden." },
       { q: "Ist die Rechtslage klar?", a: "Zone Lke-4, und die Veränderungssperre der Gemeinde Kismaros nach Verordnung 8/2025. (IV. 14.) gilt nicht. Lastenfrei. Den Grundbuchauszug zeige ich auf Wunsch." },
     ],
   },
